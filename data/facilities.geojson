@@ -1,0 +1,215 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6588, 36.5649]
+      },
+      "properties": {
+        "id": "wf-01",
+        "name": "金沢城公園 石川門前の水飲み場（確認用）",
+        "category": 1,
+        "data_source": "現地調査",
+        "photo_url": null,
+        "available_hours": "終日",
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "notes": "動作確認用の架空データです。",
+        "surveyed_date": "2026-10-12",
+        "updated_date": "2026-11-15"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6631, 36.5617]
+      },
+      "properties": {
+        "id": "wf-02",
+        "name": "兼六園 桂坂近くの水飲み場（確認用）",
+        "category": 1,
+        "data_source": "自治体公開資料",
+        "photo_url": null,
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "notes": "",
+        "surveyed_date": null,
+        "updated_date": "2026-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6567, 36.5714]
+      },
+      "properties": {
+        "id": "vm-01",
+        "name": "近江町市場 正面の自動販売機（確認用）",
+        "category": 2,
+        "data_source": "現地調査",
+        "photo_url": null,
+        "available_hours": "終日",
+        "has_roof": "あり",
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "notes": "飲料の自動販売機という想定の架空データです。",
+        "surveyed_date": "2026-10-18",
+        "updated_date": "2026-11-15"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6644, 36.563]
+      },
+      "properties": {
+        "id": "vm-02",
+        "name": "兼六園周辺の自動販売機（確認用）",
+        "category": 2,
+        "data_source": "現地調査",
+        "photo_url": null,
+        "available_hours": "6:00-23:00",
+        "has_roof": "なし",
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "notes": "屋根はないという想定の架空データです。",
+        "surveyed_date": "2026-09-28",
+        "updated_date": "2026-10-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6604, 36.5672]
+      },
+      "properties": {
+        "id": "dv-01",
+        "name": "金沢城公園 河北門付近の災害対応型自動販売機（確認用）",
+        "category": 3,
+        "data_source": "現地調査",
+        "photo_url": null,
+        "available_hours": "終日",
+        "has_roof": "あり",
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "notes": "災害対応の表示がある、という想定の架空データです。",
+        "surveyed_date": "2026-10-12",
+        "updated_date": "2026-11-15"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6551, 36.5707]
+      },
+      "properties": {
+        "id": "dv-02",
+        "name": "近江町市場西の災害対応型自動販売機（確認用）",
+        "category": 3,
+        "data_source": "現地調査",
+        "photo_url": null,
+        "available_hours": null,
+        "has_roof": "なし",
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "notes": "動作確認用の架空データです。",
+        "surveyed_date": "2026-08-03",
+        "updated_date": "2026-08-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6612, 36.5654]
+      },
+      "properties": {
+        "id": "tc-01",
+        "name": "金沢城公園内の公衆トイレ（確認用）",
+        "category": 4,
+        "data_source": "現地調査",
+        "photo_url": null,
+        "available_hours": "終日",
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "notes": "誰でもトイレがある、という想定の架空データです。",
+        "surveyed_date": "2026-10-12",
+        "updated_date": "2026-11-15"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6578, 36.572]
+      },
+      "properties": {
+        "id": "tc-02",
+        "name": "近江町市場の公衆トイレ（確認用）",
+        "category": 4,
+        "data_source": "自治体公開資料",
+        "photo_url": null,
+        "available_hours": "8:00-18:00",
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "notes": "市場の営業時間外は使えない可能性がある、という想定の架空データです。",
+        "surveyed_date": null,
+        "updated_date": "2026-07-15"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6544, 36.5694]
+      },
+      "properties": {
+        "id": "ev-01",
+        "name": "近江町市場周辺の指定避難場所（確認用）",
+        "category": 5,
+        "data_source": "自治体公開資料",
+        "photo_url": null,
+        "available_hours": null,
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": "指定緊急避難場所・指定避難所（確認用の仮区分）",
+        "notes": "実在の施設ではありません。平時の指定と、災害時の開設は別です。",
+        "surveyed_date": null,
+        "updated_date": "2026-04-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6656, 36.5604]
+      },
+      "properties": {
+        "id": "ev-02",
+        "name": "兼六園周辺の指定避難場所（確認用）",
+        "category": 5,
+        "data_source": "自治体公開資料",
+        "photo_url": null,
+        "available_hours": null,
+        "has_roof": "あり",
+        "fee_type": null,
+        "evacuation_type": "指定緊急避難場所（確認用の仮区分）",
+        "notes": "実在の施設ではありません。",
+        "surveyed_date": null,
+        "updated_date": "2026-04-01"
+      }
+    }
+  ]
+}

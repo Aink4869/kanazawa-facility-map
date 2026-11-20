@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: kanazawa-facility-map
+    runtime: static
+    branch: main
+    buildCommand: echo static
+    staticPublishPath: .

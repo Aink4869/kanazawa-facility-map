@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="金沢城公園・兼六園・近江町市場周辺の水飲み場、自動販売機、公衆トイレ、指定避難場所を表示する動作確認用の地図です。">
+  <title>金沢 施設マップ（動作確認用）</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <h1 class="visually-hidden">金沢城公園・兼六園・近江町市場周辺の施設マップ（動作確認用）</h1>
+  <noscript>
+    <p class="noscript">JavaScriptが無効です。地図を表示するには有効にしてください。災害時は金沢市の公式情報を優先してください。</p>
+  </noscript>
+
+  <div id="top-chrome">
+    <header class="banner">
+      <p id="caution-text" role="note">
+        注意：災害時に施設を使えること（停電・断水による停止を含みます）も、道路が安全であることも、この地図では保証できません。金沢市など行政の最新情報を優先してください。
+      </p>
+      <div class="banner-actions">
+        <button type="button" id="open-safety">行政の防災情報</button>
+        <button type="button" id="text-size" aria-pressed="false">文字サイズ: 標準</button>
+      </div>
+    </header>
+    <section class="legend-bar" aria-label="凡例。色と形で種別を区別しています">
+      <p class="legend-heading">凡例</p>
+      <ul id="legend-list" class="legend-list"></ul>
+    </section>
+  </div>
+
+  <div id="map" role="region" aria-label="金沢城公園周辺の施設地図"></div>
+
+  <section id="dock" class="dock" aria-label="絞り込みと一覧">
+    <p class="dock-label" id="category-label">種別（複数選べます）</p>
+    <div id="category-filters" class="chip-row" role="group" aria-labelledby="category-label"></div>
+
+    <p class="dock-label" id="condition-label" hidden>利用条件（データにある項目）</p>
+    <div id="condition-filters" class="chip-row" role="group" aria-labelledby="condition-label"></div>
+
+    <p id="result-count" class="result-count" aria-live="polite">施設データを読み込んでいます。</p>
+
+    <div class="action-row">
+      <button type="button" id="locate" class="action action-locate">現在地へ</button>
+      <button type="button" id="open-list" class="action">近い順</button>
+      <button type="button" id="show-all" class="action">すべて表示</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="assertive" aria-atomic="true"></div>
+
+  <dialog id="detail-dialog" class="sheet-dialog" aria-labelledby="detail-title">
+    <div class="sheet" id="detail-sheet"></div>
+  </dialog>
+
+  <dialog id="list-dialog" class="sheet-dialog" aria-labelledby="list-title">
+    <div class="sheet" id="list-sheet"></div>
+  </dialog>
+
+  <dialog id="safety-dialog" class="sheet-dialog" aria-labelledby="safety-title">
+    <div class="sheet">
+      <div class="sheet-scroll">
+        <div class="handle" aria-hidden="true"></div>
+        <h2 id="safety-title">行政の防災情報</h2>
+        <p>次のページは金沢市の公式サイトです。このアプリは、ページの内容を自動では取得しません。災害時は、こちらの情報を優先してください。</p>
+        <div class="safety-links">
+          <a
+            href="https://www4.city.kanazawa.lg.jp/soshikikarasagasu/naisuiseibika/gyomuannai/1/1/1/1/26741.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >にげまっし（金沢市の水害ハザードマップアプリ）を開く</a>
+          <p class="source">更新主体は金沢市です。公式ホームページの案内ページを開きます。</p>
+          <a
+            href="https://www4.city.kanazawa.lg.jp/kurashi_tetsuzuki/anzen_anshin/bosai/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >金沢市公式ホームページの防災ページを開く</a>
+          <p class="source">更新主体は金沢市です。</p>
+        </div>
+        <p class="source">この地図の施設情報は動作確認用のダミーデータです。更新主体は本アプリの管理者で、行政サイトからの自動取得は行いません。</p>
+      </div>
+      <button type="button" id="close-safety" class="btn-close">閉じる</button>
+    </div>
+  </dialog>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

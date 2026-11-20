@@ -1,0 +1,6 @@
+自動販売機/
+word/
+__pycache__/
+*.zip
+*.pyc
+*.docx
