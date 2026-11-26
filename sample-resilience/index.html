@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="災害時レジリエンス検証用の施設マップ試料。本番システムとは別である。">
+  <meta name="theme-color" content="#3d2a00">
+  <title>金沢 施設マップ（レジリエンス試料）</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="map-first">
+  <h1 class="visually-hidden">金沢城公園周辺の施設マップ（レジリエンス試料）</h1>
+  <noscript>
+    <p class="noscript">JavaScriptが無効です。地図を表示するには有効にしてください。</p>
+  </noscript>
+
+  <div id="top-chrome" class="top-chrome compact">
+    <header class="banner banner-compact">
+      <button type="button" id="toggle-caution" class="icon-btn" aria-expanded="false" aria-controls="caution-panel" title="注意">！</button>
+      <p id="caution-summary" class="caution-summary">試料／利用可否は保証しない</p>
+      <div class="banner-actions">
+        <button type="button" id="open-safety" class="icon-btn wide">防災</button>
+        <button type="button" id="text-size" class="icon-btn wide" aria-pressed="false">文字</button>
+      </div>
+    </header>
+    <div id="caution-panel" class="caution-panel" hidden>
+      <p role="note">
+        試料：本番マップとは別である。一度オンラインで読み込み保存すれば、通信が切れてもアプリと保存済み地図の範囲は再表示できる。施設の利用可否は管理者更新の静的値であり、行政のリアルタイム情報ではない。
+      </p>
+    </div>
+  </div>
+
+  <div id="map" role="region" aria-label="施設地図"></div>
+
+  <div id="map-overlays" class="map-overlays" aria-live="polite">
+    <div id="status-bar" class="status-bar floating">
+      <span id="net-status" class="pill">通信確認中</span>
+      <span id="gps-status" class="pill">GPS未取得</span>
+      <span id="cache-status" class="pill">保存未</span>
+    </div>
+    <button type="button" id="toggle-legend" class="float-btn" aria-expanded="false" aria-controls="legend-panel">凡例</button>
+    <section id="legend-panel" class="legend-panel" hidden aria-label="凡例">
+      <ul id="legend-list" class="legend-list"></ul>
+    </section>
+  </div>
+
+  <div id="loading-overlay" class="loading-overlay" hidden>
+    <p id="loading-text">読み込み中…</p>
+    <button type="button" id="retry-load" class="action" hidden>再試行</button>
+  </div>
+
+  <section id="dock" class="dock dock-slim" aria-label="主要操作">
+    <p id="result-count" class="result-count" aria-live="polite">読み込み中…</p>
+    <div class="toolbar">
+      <button type="button" id="locate" class="tool tool-locate">現在地</button>
+      <button type="button" id="open-filters" class="tool" aria-haspopup="dialog">絞込</button>
+      <button type="button" id="open-list" class="tool">近い順</button>
+      <button type="button" id="open-more" class="tool" aria-haspopup="dialog">その他</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="assertive" aria-atomic="true"></div>
+
+  <dialog id="filter-dialog" class="sheet-dialog" aria-labelledby="filter-title">
+    <div class="sheet">
+      <div class="sheet-scroll">
+        <div class="handle" aria-hidden="true"></div>
+        <h2 id="filter-title">絞り込み</h2>
+        <p class="dock-label">種別（複数選べる）</p>
+        <div id="category-filters" class="chip-row" role="group"></div>
+        <p class="dock-label">利用可否（管理者更新の試料）</p>
+        <div id="availability-filters" class="chip-row" role="group"></div>
+        <button type="button" id="show-all" class="action" style="width:100%;margin-top:12px">すべて表示</button>
+      </div>
+      <button type="button" id="close-filters" class="btn-close">閉じる</button>
+    </div>
+  </dialog>
+
+  <dialog id="more-dialog" class="sheet-dialog" aria-labelledby="more-title">
+    <div class="sheet">
+      <div class="sheet-scroll">
+        <div class="handle" aria-hidden="true"></div>
+        <h2 id="more-title">その他</h2>
+        <button type="button" id="save-offline" class="action" style="width:100%">この範囲をオフライン保存</button>
+        <button type="button" id="use-map-center" class="action" style="width:100%;margin-top:8px">距離基準を地図中心に</button>
+        <p class="hint">地図を広く見せるため、詳しい操作はここにまとめた。</p>
+      </div>
+      <button type="button" id="close-more" class="btn-close">閉じる</button>
+    </div>
+  </dialog>
+
+  <dialog id="detail-dialog" class="sheet-dialog" aria-labelledby="detail-title">
+    <div class="sheet" id="detail-sheet"></div>
+  </dialog>
+  <dialog id="list-dialog" class="sheet-dialog" aria-labelledby="list-title">
+    <div class="sheet" id="list-sheet"></div>
+  </dialog>
+  <dialog id="safety-dialog" class="sheet-dialog" aria-labelledby="safety-title">
+    <div class="sheet">
+      <div class="sheet-scroll">
+        <div class="handle" aria-hidden="true"></div>
+        <h2 id="safety-title">行政の防災情報</h2>
+        <p>公式ページは自動取得しない。通信があるときに開くこと。</p>
+        <div class="safety-links">
+          <a href="https://www4.city.kanazawa.lg.jp/soshikikarasagasu/naisuiseibika/gyomuannai/1/1/1/1/26741.html" target="_blank" rel="noopener noreferrer">にげまっしを開く</a>
+          <a href="https://www4.city.kanazawa.lg.jp/kurashi_tetsuzuki/anzen_anshin/bosai/index.html" target="_blank" rel="noopener noreferrer">金沢市の防災ページを開く</a>
+        </div>
+        <p class="source">本試料の施設利用可否はリアルタイムの行政情報ではない。</p>
+      </div>
+      <button type="button" id="close-safety" class="btn-close">閉じる</button>
+    </div>
+  </dialog>
+
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

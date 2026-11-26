@@ -1,0 +1,27 @@
+施設登録テンプレート（facilities_template.csv）の使い方
+
+【category（種別）】
+1 = 水飲み場
+2 = 一般自動販売機
+3 = 災害対応型自動販売機
+4 = 公衆トイレ
+5 = 指定避難場所
+
+【座標】
+・CSVでは longitude（経度）, latitude（緯度）の順
+・GeoJSONに直すときは coordinates: [経度, 緯度] になる
+
+【空欄】
+・不明な項目は空欄のままにする（画面上は「未確認」と表示される）
+・has_roof は「あり」「なし」または空欄
+・fee_type は「無料」「有料」または空欄
+
+【避難場所】
+・evacuation_type に指定区分を書く（例：指定緊急避難場所）
+・災害種別ごとの適否を細かく持つ場合は、notes か別列を追加して GeoJSON の properties に足す
+
+【公開手順の概要】
+1. Excel/スプレッドシートで編集し、CSV UTF-8 で保存
+2. QGIS 等でポイントレイヤ化 → GeoJSON 書き出し、または JSON を手編集
+3. data/facilities.geojson を差し替え
+4. GitHub に push → Render が静的サイトを更新

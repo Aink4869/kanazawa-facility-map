@@ -1,0 +1,131 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.6588, 36.5649] },
+      "properties": {
+        "id": "wf-01",
+        "name": "金沢城公園 石川門前の水飲み場（サンプル）",
+        "category": 1,
+        "data_source": "現地調査",
+        "photo_url": null,
+        "available_hours": "終日",
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "availability_status": "available",
+        "availability_note": "管理者確認：給水確認済み（サンプル）",
+        "status_checked_at": "2026-11-26T10:00:00+09:00",
+        "notes": "レジリエンス試料用の架空データです。",
+        "surveyed_date": "2026-10-12",
+        "updated_date": "2026-11-26"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.6631, 36.5617] },
+      "properties": {
+        "id": "wf-02",
+        "name": "兼六園 桂坂近くの水飲み場（サンプル）",
+        "category": 1,
+        "data_source": "自治体公開資料",
+        "photo_url": null,
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "availability_status": "unknown",
+        "availability_note": "断水時は使えない可能性がある。未確認。",
+        "status_checked_at": null,
+        "notes": "",
+        "surveyed_date": null,
+        "updated_date": "2026-11-26"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.6567, 36.5714] },
+      "properties": {
+        "id": "vm-01",
+        "name": "近江町市場 正面の自動販売機（サンプル）",
+        "category": 2,
+        "data_source": "現地調査",
+        "photo_url": null,
+        "available_hours": "終日",
+        "has_roof": "あり",
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "availability_status": "unavailable",
+        "availability_note": "停電想定のため停止中（サンプル）",
+        "status_checked_at": "2026-11-26T09:30:00+09:00",
+        "notes": "一般自販機。停電で使えない想定。",
+        "surveyed_date": "2026-10-18",
+        "updated_date": "2026-11-26"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.6604, 36.5672] },
+      "properties": {
+        "id": "dv-01",
+        "name": "金沢城公園 河北門付近の災害対応型自動販売機（サンプル）",
+        "category": 3,
+        "data_source": "現地調査",
+        "photo_url": null,
+        "available_hours": "終日",
+        "has_roof": "あり",
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "availability_status": "available",
+        "availability_note": "災害対応表示あり。稼働保証ではない。",
+        "status_checked_at": "2026-11-26T10:05:00+09:00",
+        "notes": "災害対応型であっても保証はない。",
+        "surveyed_date": "2026-10-12",
+        "updated_date": "2026-11-26"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.6612, 36.5654] },
+      "properties": {
+        "id": "tc-01",
+        "name": "金沢城公園内の公衆トイレ（サンプル）",
+        "category": 4,
+        "data_source": "現地調査",
+        "photo_url": null,
+        "available_hours": "終日",
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "availability_status": "available",
+        "availability_note": null,
+        "status_checked_at": "2026-11-26T10:00:00+09:00",
+        "notes": "",
+        "surveyed_date": "2026-10-12",
+        "updated_date": "2026-11-26"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.6544, 36.5694] },
+      "properties": {
+        "id": "ev-01",
+        "name": "近江町市場周辺の指定避難場所（サンプル）",
+        "category": 5,
+        "data_source": "自治体公開資料",
+        "photo_url": null,
+        "available_hours": null,
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": "指定緊急避難場所・指定避難所（仮）",
+        "availability_status": "unknown",
+        "availability_note": "開設中かどうかは行政情報を確認すること。",
+        "status_checked_at": null,
+        "notes": "平時の指定と災害時の開設は別である。",
+        "surveyed_date": null,
+        "updated_date": "2026-11-26"
+      }
+    }
+  ]
+}

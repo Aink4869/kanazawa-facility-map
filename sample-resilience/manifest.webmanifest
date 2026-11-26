@@ -1,0 +1,10 @@
+{
+  "name": "金沢施設マップ（レジリエンス試料）",
+  "short_name": "金沢施設試料",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#3d2a00",
+  "lang": "ja",
+  "description": "オフライン再表示・通信状態・GPS精度・利用可否反映の検証用サンプル"
+}

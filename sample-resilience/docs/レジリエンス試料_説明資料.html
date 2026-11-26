@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>災害レジリエンス試料 説明資料（工藤・川村）</title>
+  <style>
+    :root { --ink:#1a1a1a; --band:#f3f1ec; --accent:#084e96; --warn:#fde8ea; --note:#fff8e1; --muted:#555; }
+    * { box-sizing: border-box; }
+    body { margin:0 auto; max-width:920px; padding:28px 24px 64px; color:var(--ink); font-family:"Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif; line-height:1.7; font-size:14.5px; }
+    h1 { margin:0 0 8px; font-size:1.5rem; border-bottom:3px solid var(--ink); padding-bottom:10px; line-height:1.35; }
+    h2 { margin:2em 0 0.6em; padding:8px 12px; background:var(--band); border-left:6px solid var(--accent); font-size:1.12rem; page-break-after:avoid; }
+    h3 { margin:1.3em 0 0.4em; font-size:1.02rem; border-bottom:1px solid #ccc; padding-bottom:4px; }
+    p, li { margin:0.4em 0; }
+    ul, ol { padding-left:1.35em; }
+    .meta { margin:12px 0 18px; padding:12px 14px; background:var(--band); border:1px solid #ccc; }
+    .meta p { margin:0.15em 0; }
+    .note, .warn { margin:10px 0; padding:10px 12px; border:1px solid #ccc; }
+    .note { background:var(--note); }
+    .warn { background:var(--warn); border-color:#8e0015; }
+    table { width:100%; border-collapse:collapse; margin:8px 0 14px; font-size:0.92rem; page-break-inside:avoid; }
+    th, td { border:1px solid #666; padding:7px 9px; vertical-align:top; text-align:left; }
+    th { background:var(--band); }
+    code { font-family:Consolas,"Courier New",monospace; font-size:0.9em; background:#f5f5f5; padding:0 3px; }
+    .fig { margin:14px 0; padding:12px; border:1px solid #888; background:#fafafa; page-break-inside:avoid; }
+    .fig-title { margin:0 0 8px; font-weight:800; font-size:0.95rem; }
+    .fig-cap { margin:8px 0 0; color:var(--muted); font-size:0.86rem; }
+    svg.flow { display:block; width:100%; max-width:860px; height:auto; margin:0 auto; }
+    .box { fill:#fff; stroke:#1a1a1a; stroke-width:1.5; }
+    .box-accent { fill:#e8f1fa; }
+    .box-data { fill:#f3eee4; }
+    .box-ext { fill:#f5e8ea; }
+    .lbl { font-family:"Yu Gothic UI",Meiryo,sans-serif; font-size:13px; fill:#1a1a1a; }
+    .lbl-s { font-size:11px; fill:#444; }
+    a { color:var(--accent); }
+    footer { margin-top:36px; padding-top:10px; border-top:2px solid #333; font-size:0.88rem; color:var(--muted); }
+    @media print { body { padding:8mm; max-width:none; font-size:11.5pt; } a { color:inherit; text-decoration:none; } }
+  </style>
+</head>
+<body>
+  <h1>災害時レジリエンス試料<br>技術説明資料</h1>
+  <div class="meta">
+    <p><strong>作成：</strong>工藤</p>
+    <p><strong>宛先：</strong>川村</p>
+    <p><strong>対象：</strong>本番WebGISとは別の検証用試料 <code>sample-resilience/</code></p>
+    <p><strong>公開URL（Render）：</strong>https://kanazawa-facility-map.onrender.com/sample-resilience/</p>
+    <p><strong>本番URL：</strong>https://kanazawa-facility-map.onrender.com/</p>
+    <p><strong>作成日：</strong>2026年11月26日</p>
+  </div>
+
+  <div class="note">
+    本資料は、災害時の利用条件・システムの限界のうち、実装で改善できる項目を別試料としてまとめたものである。表記は工藤・川村とする。文体はである調である。
+  </div>
+
+  <h2>1. 試料の位置づけ</h2>
+  <p>本番マップ（ルート）は従来どおりの動作確認用システムである。試料は同リポジトリ内の <code>sample-resilience/</code> に置き、Render上ではサブパスで公開する。</p>
+  <ul>
+    <li>本番：施設マップの基本機能</li>
+    <li>試料：オフライン再表示、通信低下時の案内、GPS低精度時の扱い、利用可否の静的反映、スマホ向け地図優先UI</li>
+  </ul>
+
+  <h2>2. 限界への対応一覧</h2>
+  <table>
+    <thead>
+      <tr><th>質問</th><th>試料での対応</th><th>なお残る限界</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>停電・通信障害時に使えるか</td>
+        <td>通信切断後、事前保存済みのアプリ・施設データ・地図タイルを再表示できる</td>
+        <td>端末電源喪失、初回未保存の範囲は不可</td>
+      </tr>
+      <tr>
+        <td>一度読んだ地図はオフラインで使えるか</td>
+        <td>「この範囲をオフライン保存」で淡色タイルをキャッシュ</td>
+        <td>未保存のズーム／範囲は空白</td>
+      </tr>
+      <tr>
+        <td>通信速度低下時</td>
+        <td>8秒タイムアウト、再試行、遅い通信の表示、キャッシュ優先</td>
+        <td>極端な帯域不足では保存失敗がありうる</td>
+      </tr>
+      <tr>
+        <td>GPS精度が低い場合</td>
+        <td>精度（m）表示、50m超で警告、100m超で距離基準を地図中心へ</td>
+        <td>測位精度そのものは改善できない</td>
+      </tr>
+      <tr>
+        <td>利用可否のリアルタイム反映</td>
+        <td>GeoJSONの利用可否項目と絞り込みを追加</td>
+        <td>行政APIの自動取得ではない（管理者更新の静的値）</td>
+      </tr>
+      <tr>
+        <td>Googleマップ連携の制約</td>
+        <td>オフライン時はリンク無効。制約を明示。直線距離は常時可</td>
+        <td>通行止め等はGoogle側依存</td>
+      </tr>
+      <tr>
+        <td>課題・不具合</td>
+        <td>Leaflet同梱、再試行、利用不可マーカーの区別、地図優先UI</td>
+        <td>本番実データ未取込などは試料範囲外</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn">
+    <strong>重要：</strong>本試料でも、災害時の施設利用可否・道路安全性・避難所開設を保証しない。金沢市など行政の最新情報を優先する。
+  </div>
+
+  <h2>3. システム構成</h2>
+  <div class="fig">
+    <p class="fig-title">図1　試料の構成とキャッシュの流れ</p>
+    <svg class="flow" viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg" aria-label="構成図">
+      <defs>
+        <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1a1a1a"/></marker>
+      </defs>
+      <style>.a{stroke:#1a1a1a;stroke-width:1.6;fill:none;marker-end:url(#ah)}</style>
+      <rect class="box box-accent" x="40" y="30" width="180" height="60" rx="6"/>
+      <text class="lbl" x="130" y="65" text-anchor="middle">ブラウザ（スマホ想定）</text>
+      <line class="a" x1="220" y1="60" x2="280" y2="60"/>
+      <rect class="box" x="280" y="20" width="220" height="80" rx="6"/>
+      <text class="lbl" x="390" y="50" text-anchor="middle">sample-resilience</text>
+      <text class="lbl-s" x="390" y="72" text-anchor="middle">HTML / CSS / app.js</text>
+      <line class="a" x1="500" y1="60" x2="560" y2="60"/>
+      <rect class="box box-data" x="560" y="20" width="240" height="80" rx="6"/>
+      <text class="lbl" x="680" y="50" text-anchor="middle">Service Worker</text>
+      <text class="lbl-s" x="680" y="72" text-anchor="middle">アプリ・GeoJSON・タイル保存</text>
+      <rect class="box box-ext" x="120" y="160" width="200" height="70" rx="6"/>
+      <text class="lbl" x="220" y="190" text-anchor="middle">地理院 淡色タイル</text>
+      <text class="lbl-s" x="220" y="210" text-anchor="middle">オンライン時に取得</text>
+      <rect class="box" x="360" y="160" width="200" height="70" rx="6"/>
+      <text class="lbl" x="460" y="190" text-anchor="middle">facilities.geojson</text>
+      <text class="lbl-s" x="460" y="210" text-anchor="middle">利用可否フィールド付き</text>
+      <rect class="box box-ext" x="600" y="160" width="200" height="70" rx="6"/>
+      <text class="lbl" x="700" y="190" text-anchor="middle">GoogleマップURL</text>
+      <text class="lbl-s" x="700" y="210" text-anchor="middle">オンライン時のみ</text>
+      <line class="a" x1="390" y1="100" x2="220" y2="160"/>
+      <line class="a" x1="390" y1="100" x2="460" y2="160"/>
+      <line class="a" x1="500" y1="80" x2="700" y2="160"/>
+    </svg>
+    <p class="fig-cap">図1　試料は本番と分離し、Service Workerで再表示可能範囲を広げる。</p>
+  </div>
+
+  <h2>4. スマホUI（地図優先）</h2>
+  <div class="fig">
+    <p class="fig-title">図2　画面構成（スマホ）</p>
+    <svg class="flow" viewBox="0 0 420 520" xmlns="http://www.w3.org/2000/svg" aria-label="スマホUI">
+      <rect x="40" y="20" width="340" height="480" rx="28" fill="#fff" stroke="#1a1a1a" stroke-width="2"/>
+      <rect x="55" y="40" width="310" height="44" rx="8" class="box-data"/>
+      <text class="lbl" x="210" y="67" text-anchor="middle">短い注意 ＋ ！／防災／文字</text>
+      <rect x="55" y="95" width="310" height="300" rx="8" fill="#e7e1d6" stroke="#1a1a1a"/>
+      <text class="lbl" x="210" y="220" text-anchor="middle">地図（広く確保）</text>
+      <text class="lbl-s" x="210" y="242" text-anchor="middle">状態ピル／凡例ボタンは地図上</text>
+      <rect x="70" y="110" width="200" height="28" rx="14" fill="#1f2933"/>
+      <text class="lbl-s" x="170" y="128" text-anchor="middle" fill="#fff">オンライン GPS±20m 保存済</text>
+      <rect x="55" y="410" width="310" height="70" rx="10" class="box-accent"/>
+      <text class="lbl" x="210" y="440" text-anchor="middle">現在地／絞込／近い順／その他</text>
+      <text class="lbl-s" x="210" y="462" text-anchor="middle">詳細操作はシートへ</text>
+    </svg>
+    <p class="fig-cap">図2　上部・下部を薄くし、絞込とその他は下シートに移した。</p>
+  </div>
+  <ul>
+    <li>注意文は折りたたみ（「！」で展開）</li>
+    <li>凡例は右上ボタンで開閉</li>
+    <li>下部は4ボタンのツールバーのみ</li>
+    <li>絞込・オフライン保存などはシート表示</li>
+  </ul>
+
+  <h2>5. 処理の流れ</h2>
+  <div class="fig">
+    <p class="fig-title">図3　初回利用からオフライン再表示まで</p>
+    <svg class="flow" viewBox="0 0 860 170" xmlns="http://www.w3.org/2000/svg" aria-label="処理フロー">
+      <defs>
+        <marker id="ah2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1a1a1a"/></marker>
+      </defs>
+      <style>.a2{stroke:#1a1a1a;stroke-width:1.6;fill:none;marker-end:url(#ah2)}</style>
+      <rect class="box" x="20" y="40" width="140" height="60" rx="6"/>
+      <text class="lbl" x="90" y="75" text-anchor="middle">1.URLを開く</text>
+      <line class="a2" x1="160" y1="70" x2="195" y2="70"/>
+      <rect class="box box-accent" x="200" y="40" width="150" height="60" rx="6"/>
+      <text class="lbl" x="275" y="65" text-anchor="middle">2.オンライン</text>
+      <text class="lbl-s" x="275" y="85" text-anchor="middle">読込・SW登録</text>
+      <line class="a2" x1="350" y1="70" x2="385" y2="70"/>
+      <rect class="box box-data" x="390" y="40" width="160" height="60" rx="6"/>
+      <text class="lbl" x="470" y="65" text-anchor="middle">3.範囲を保存</text>
+      <text class="lbl-s" x="470" y="85" text-anchor="middle">タイルキャッシュ</text>
+      <line class="a2" x1="550" y1="70" x2="585" y2="70"/>
+      <rect class="box box-ext" x="590" y="40" width="120" height="60" rx="6"/>
+      <text class="lbl" x="650" y="75" text-anchor="middle">4.通信切断</text>
+      <line class="a2" x1="710" y1="70" x2="745" y2="70"/>
+      <rect class="box box-accent" x="750" y="40" width="90" height="60" rx="6"/>
+      <text class="lbl" x="795" y="75" text-anchor="middle">5.再表示</text>
+    </svg>
+    <p class="fig-cap">図3　保存済み範囲に限り、通信切断後も施設と地図を再表示できる。</p>
+  </div>
+
+  <h2>6. 公開方法（Render）</h2>
+  <ol>
+    <li>GitHubリポジトリ <code>Aink4869/kanazawa-facility-map</code> の <code>main</code> に試料を含めてpushする。</li>
+    <li>既存の Render 静的サイト <code>kanazawa-facility-map</code> がルートを配信する。</li>
+    <li>試料URLは <code>/sample-resilience/</code> である。</li>
+  </ol>
+  <p>ローカル確認は <code>sample-resilience/start-server.ps1</code>、または任意の静的サーバで <code>sample-resilience</code> を配信する。</p>
+
+  <h2>7. 利用可否データの更新</h2>
+  <p><code>sample-resilience/data/facilities.geojson</code> に次を記載する。</p>
+  <ul>
+    <li><code>availability_status</code>：<code>available</code> / <code>unavailable</code> / <code>unknown</code></li>
+    <li><code>availability_note</code>：説明</li>
+    <li><code>status_checked_at</code>：確認日時（ISO8601）</li>
+  </ul>
+  <p>更新後に再デプロイすれば反映される。これは手動更新の試料であり、災害時の自動判定ではない。</p>
+
+  <h2>8. 工藤と川村の位置づけ</h2>
+  <ul>
+    <li>工藤：既往研究（暑熱回避・日陰・経路）および本試料資料の整理</li>
+    <li>川村：本研究（夏季災害を想定した施設整理とWebGIS）および試料の検証・論文記載</li>
+  </ul>
+
+  <footer>
+    <p>本資料は sample-resilience の実装に基づく。図はHTML内SVGであり、PDF化後も保持される。</p>
+  </footer>
+</body>
+</html>
