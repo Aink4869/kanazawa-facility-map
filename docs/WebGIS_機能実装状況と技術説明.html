@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebGIS 機能実装状況と技術説明資料</title>
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --band: #eef3f8;
+      --accent: #0b3d6e;
+      --ok: #e7f7ea;
+      --ok-border: #2f8f4e;
+      --partial: #fff8e1;
+      --partial-border: #b08900;
+      --ng: #fde8ea;
+      --ng-border: #8e0015;
+      --muted: #555;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 920px;
+      padding: 28px 24px 64px;
+      color: var(--ink);
+      font-family: "Yu Gothic UI", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.7;
+      font-size: 14.5px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      border-bottom: 3px solid var(--ink);
+      padding-bottom: 10px;
+      line-height: 1.35;
+    }
+    h2 {
+      margin: 2em 0 0.6em;
+      padding: 8px 12px;
+      background: var(--band);
+      border-left: 6px solid var(--accent);
+      font-size: 1.12rem;
+      page-break-after: avoid;
+    }
+    h3 {
+      margin: 1.3em 0 0.45em;
+      font-size: 1.02rem;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 4px;
+      page-break-after: avoid;
+    }
+    p, li { margin: 0.4em 0; }
+    ul, ol { padding-left: 1.35em; }
+    .meta {
+      margin: 12px 0 18px;
+      padding: 12px 14px;
+      background: var(--band);
+      border: 1px solid #ccc;
+    }
+    .meta p { margin: 0.15em 0; }
+    .note, .warn, .okbox, .partialbox {
+      margin: 10px 0;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      page-break-inside: avoid;
+    }
+    .note { background: #fff8e1; }
+    .warn { background: var(--ng); border-color: var(--ng-border); }
+    .okbox { background: var(--ok); border-color: var(--ok-border); }
+    .partialbox { background: var(--partial); border-color: var(--partial-border); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 0.9rem;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #666;
+      padding: 7px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th { background: var(--band); }
+    .status-ok { background: var(--ok); font-weight: 800; white-space: nowrap; }
+    .status-partial { background: var(--partial); font-weight: 800; white-space: nowrap; }
+    .status-ng { background: var(--ng); font-weight: 800; white-space: nowrap; }
+    .status-future { background: #f0f0f0; font-weight: 800; white-space: nowrap; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9em;
+      background: #f5f5f5;
+      padding: 0 3px;
+    }
+    a { color: var(--accent); }
+    .toc {
+      margin: 14px 0 20px;
+      padding: 12px 14px;
+      border: 1px solid #ccc;
+      background: #fafafa;
+    }
+    .toc ol { margin: 0.3em 0 0; }
+    .fig {
+      margin: 14px 0;
+      padding: 12px;
+      border: 1px solid #888;
+      background: #fafafa;
+      page-break-inside: avoid;
+    }
+    .fig-title { margin: 0 0 8px; font-weight: 800; }
+    .fig-cap { margin: 8px 0 0; color: var(--muted); font-size: 0.86rem; }
+    svg.flow { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; }
+    .box { fill: #fff; stroke: #1a1a1a; stroke-width: 1.5; }
+    .box-accent { fill: #e8f1fa; }
+    .box-data { fill: #f3eee4; }
+    .box-ext { fill: #f5e8ea; }
+    .lbl { font-family: "Yu Gothic UI", Meiryo, sans-serif; font-size: 13px; fill: #1a1a1a; }
+    .lbl-s { font-size: 11px; fill: #444; }
+    footer {
+      margin-top: 36px;
+      padding-top: 10px;
+      border-top: 2px solid #333;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+    .legend-row span {
+      display: inline-block;
+      padding: 3px 10px;
+      border: 1px solid #888;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    @media print {
+      body { padding: 8mm; max-width: none; font-size: 11pt; }
+      a { color: inherit; text-decoration: none; }
+      h2 { break-after: avoid; }
+      table, .fig, .note, .warn, .okbox, .partialbox { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <h1>WebGIS 機能実装状況と技術説明資料<br>（要望書対応・専門外向け）</h1>
+
+  <div class="meta">
+    <p><strong>対象システム：</strong>金沢城周辺 災害時の熱中症対策施設マップ</p>
+    <p><strong>根拠資料：</strong>《WebGIS システム概要・機能要望書》</p>
+    <p><strong>PC版URL：</strong>https://kanazawa-facility-map.onrender.com/</p>
+    <p><strong>スマホ版URL：</strong>https://kanazawa-facility-map.onrender.com/mobile/</p>
+    <p><strong>オフライン検証試料：</strong>https://kanazawa-facility-map.onrender.com/sample-resilience/</p>
+    <p><strong>作成日：</strong>2026年11月28日</p>
+    <p><strong>文体：</strong>である調（説明資料）</p>
+  </div>
+
+  <div class="note">
+    <strong>本資料の目的：</strong>要望書に対して「何ができて、何ができなかったか」を表で明示し、あわせて技術の仕組みを専門外の読者にも分かる言葉で説明する。実装の成果を過大に見せず、限界と未対応もはっきり書く。
+  </div>
+
+  <div class="toc">
+    <strong>目次</strong>
+    <ol>
+      <li>結論の要約（できること／できないこと）</li>
+      <li>要望書との対応表（詳細）</li>
+      <li>利用の流れ</li>
+      <li>技術の全体像（専門外向け）</li>
+      <li>主要技術の解説</li>
+      <li>PC版とスマホ版のちがい</li>
+      <li>できなかった理由と今後の課題</li>
+      <li>用語集</li>
+    </ol>
+  </div>
+
+  <h2>1. 結論の要約（できること／できないこと）</h2>
+
+  <div class="legend-row">
+    <span class="status-ok">実装済み</span>
+    <span class="status-partial">一部実装</span>
+    <span class="status-ng">未実装</span>
+    <span class="status-future">将来候補</span>
+  </div>
+
+  <h3>1.1 いまできること（要約）</h3>
+  <div class="okbox">
+    <ul>
+      <li>地図上に5種類の施設（水飲み場、一般自販機、災害対応型自販機、公衆トイレ、指定避難場所）を色・形の違う印で表示できる。</li>
+      <li>スマホの位置情報（GPS等）で現在地を表示し、ボタンで現在地へ戻れる。</li>
+      <li>左側メニュー（PC）／下部の絞込（スマホ）で、表示する施設の種類を複数選べる。</li>
+      <li>上部の検索欄で、施設名や「トイレ」「給水」などの言葉から探せる。</li>
+      <li>施設を選ぶと、名称・種別・写真枠・距離・徒歩目安・屋根・料金・災害時の目安などを下部に表示できる。</li>
+      <li>現在地（または地図の中心）から施設までの徒歩ルートを地図上に線で表示できる（道路沿いの推定）。</li>
+      <li>近い順の一覧、屋根あり／無料／近い施設などの条件絞込ができる。</li>
+      <li>文字サイズ変更、軽量表示（写真を省く）、省電力、災害時モード（給水・災害対応・避難を優先）ができる。</li>
+      <li>金沢市の防災ページなど、行政サイトへの外部リンクを開ける。</li>
+      <li>PC版とスマホ版の両方を公開している。</li>
+    </ul>
+  </div>
+
+  <h3>1.2 いまできないこと・保証しないこと（要約）</h3>
+  <div class="warn">
+    <ul>
+      <li><strong>施設が今この瞬間使えることは保証しない</strong>（停電・断水・故障・在庫切れなど）。</li>
+      <li><strong>道路が安全であることは保証しない</strong>（ルートは案内の目安であり、災害時の通行可否判定ではない）。</li>
+      <li><strong>本番マップ本体だけでは、通信が完全に切れた状態での本格オフライン利用はできない</strong>（別試料 <code>sample-resilience</code> で一部検証）。</li>
+      <li><strong>Starlink等の衛星通信そのものは本システムでは制御しない</strong>（使える通信回線があればWebにアクセスできる、という位置づけ）。</li>
+      <li><strong>行政の防災情報を自動取得・自動更新しない</strong>（リンク先を開く方式）。</li>
+      <li><strong>多言語切替、利用者投稿、施設管理者の更新画面、QRコード配布の仕組みは未実装</strong>（要望書でも将来候補）。</li>
+      <li>施設データには動作確認用の架空データが含まれる。写真は未登録の施設が多い。</li>
+    </ul>
+  </div>
+
+  <h3>1.3 一覧表（一目で分かる版）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%">項目</th>
+        <th style="width:14%">状況</th>
+        <th>いまの実態（短く）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>5種別の地図表示・見分け</td>
+        <td class="status-ok">実装済み</td>
+        <td>色と形の違うアイコン＋凡例／メニューで判別</td>
+      </tr>
+      <tr>
+        <td>現在地表示・現在地へ戻る</td>
+        <td class="status-ok">実装済み</td>
+        <td>端末の位置情報許可が必要。拒否時は手動操作可</td>
+      </tr>
+      <tr>
+        <td>左メニューで種別選択</td>
+        <td class="status-ok">実装済み</td>
+        <td>PCは左メニュー。スマホ版は下部「絞込」シート</td>
+      </tr>
+      <tr>
+        <td>施設名・種別の検索</td>
+        <td class="status-ok">実装済み</td>
+        <td>上部検索欄。例：「トイレ」「給水」</td>
+      </tr>
+      <tr>
+        <td>詳細（名称・写真・距離等）</td>
+        <td class="status-partial">一部実装</td>
+        <td>項目は表示。写真データ未整備の施設が多い</td>
+      </tr>
+      <tr>
+        <td>条件絞込・近い順一覧</td>
+        <td class="status-ok">実装済み</td>
+        <td>屋根あり／無料／近い施設。近い順は直線距離で並べる</td>
+      </tr>
+      <tr>
+        <td>徒歩ルート表示</td>
+        <td class="status-partial">一部実装</td>
+        <td>道路沿い推定を表示。通信必要。失敗時は直線の目安</td>
+      </tr>
+      <tr>
+        <td>道路沿いの距離・徒歩時間</td>
+        <td class="status-partial">一部実装</td>
+        <td>推定値。坂道・信号・迂回・災害通行止めは含まない</td>
+      </tr>
+      <tr>
+        <td>オフライン利用（本番）</td>
+        <td class="status-partial">一部実装</td>
+        <td>本番はオンライン前提。別試料で再表示を検証</td>
+      </tr>
+      <tr>
+        <td>衛星通信（Starlink等）</td>
+        <td class="status-ng">未実装</td>
+        <td>アプリ側の機能ではない。通信手段に依存</td>
+      </tr>
+      <tr>
+        <td>通信悪化時の軽量表示</td>
+        <td class="status-ok">実装済み</td>
+        <td>写真を省く軽量モードあり</td>
+      </tr>
+      <tr>
+        <td>災害時の利用状況表示</td>
+        <td class="status-partial">一部実装</td>
+        <td>静的な「目安」文言のみ。リアルタイム稼働ではない</td>
+      </tr>
+      <tr>
+        <td>行政防災情報との連携</td>
+        <td class="status-partial">一部実装</td>
+        <td>公式ページへのリンク。自動取得なし</td>
+      </tr>
+      <tr>
+        <td>電池消費への配慮</td>
+        <td class="status-partial">一部実装</td>
+        <td>省電力モードで位置取得を控えめに。端末全体の節電ではない</td>
+      </tr>
+      <tr>
+        <td>スマホ向け画面・文字サイズ</td>
+        <td class="status-ok">実装済み</td>
+        <td>スマホ版ページ＋文字サイズ切替</td>
+      </tr>
+      <tr>
+        <td>多言語・投稿・管理者更新・QR</td>
+        <td class="status-future">将来候補</td>
+        <td>要望書どおり未実装</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. 要望書との対応表（詳細）</h2>
+  <p>以下は《機能要望書》の章立てに対応した詳細である。</p>
+
+  <h3>2.1〜2.6 基本機能</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:12%">番号</th>
+        <th style="width:22%">要望</th>
+        <th style="width:12%">状況</th>
+        <th>できたこと／できなかったこと</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2.1</td>
+        <td>施設の地図表示</td>
+        <td class="status-ok">実装済み</td>
+        <td>5種別を地図表示。色だけでなく形も変えて見分けやすくした。</td>
+      </tr>
+      <tr>
+        <td>2.2</td>
+        <td>現在地の表示</td>
+        <td class="status-ok">実装済み</td>
+        <td>現在地の点と精度円を表示。「現在地」ボタンで中心へ戻れる。位置情報を拒否した場合でも地図の手動操作は可能。</td>
+      </tr>
+      <tr>
+        <td>2.3</td>
+        <td>左側メニュー</td>
+        <td class="status-ok">実装済み</td>
+        <td>PC版は左の開閉メニュー。スマホ版は画面を広く使うため、下部の「絞込」から同内容を開く。</td>
+      </tr>
+      <tr>
+        <td>2.4</td>
+        <td>検索機能</td>
+        <td class="status-ok">実装済み</td>
+        <td>上部検索で名称・種別キーワードに対応。該当が複数なら一覧を開ける。</td>
+      </tr>
+      <tr>
+        <td>2.5</td>
+        <td>施設の詳細情報</td>
+        <td class="status-partial">一部実装</td>
+        <td>名称・種別・距離・徒歩・屋根・料金・備考・確認日・更新日・災害時の目安を表示。写真枠はあるが、実写真データは未整備の施設が多い（未確認表示）。</td>
+      </tr>
+      <tr>
+        <td>2.6</td>
+        <td>条件による絞り込み</td>
+        <td class="status-ok">実装済み</td>
+        <td>「屋根あり」「無料」「現在地から近い」を用意。データに無い条件は出さない方針。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.1〜3.3 移動・経路案内</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:12%">番号</th>
+        <th style="width:22%">要望</th>
+        <th style="width:12%">状況</th>
+        <th>できたこと／できなかったこと</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>3.1</td>
+        <td>徒歩ルートの表示</td>
+        <td class="status-partial">一部実装</td>
+        <td>地図上に徒歩ルートの線を描画できる。外部の経路サービス（OSRM）を利用するため通信が必要。取得失敗時は直線の破線を表示。</td>
+      </tr>
+      <tr>
+        <td>3.2</td>
+        <td>距離・徒歩所要時間</td>
+        <td class="status-partial">一部実装</td>
+        <td>道路沿い推定距離と、分速80m換算の徒歩目安を表示。災害時の通行可否や混雑は反映しない。</td>
+      </tr>
+      <tr>
+        <td>3.3</td>
+        <td>近隣施設の一覧</td>
+        <td class="status-ok">実装済み</td>
+        <td>近い順一覧を表示。並びは直線距離（初期段階として明示）。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>4.1〜4.6 災害時利用</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:12%">番号</th>
+        <th style="width:22%">要望</th>
+        <th style="width:12%">状況</th>
+        <th>できたこと／できなかったこと</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>4.1</td>
+        <td>オフライン利用</td>
+        <td class="status-partial">一部実装</td>
+        <td>本番本体はオンライン前提。別フォルダの検証試料で、一度読み込んだ範囲の再表示などを試している。地図タイルの広範囲保存や完全オフライン運用までは未達。</td>
+      </tr>
+      <tr>
+        <td>4.2</td>
+        <td>衛星通信の活用</td>
+        <td class="status-ng">未実装</td>
+        <td>Starlink等は通信インフラ側の話であり、本WebGISが衛星回線を制御・接続する機能は持たない。衛星通信経由でインターネットに繋がれば、通常どおりアクセス可能、という整理。</td>
+      </tr>
+      <tr>
+        <td>4.3</td>
+        <td>通信環境が悪い場合の軽量表示</td>
+        <td class="status-ok">実装済み</td>
+        <td>設定の「軽量表示」で写真を省ける。スマホ版は初期オン。</td>
+      </tr>
+      <tr>
+        <td>4.4</td>
+        <td>災害時の利用状況表示</td>
+        <td class="status-partial">一部実装</td>
+        <td><code>disaster_status</code>（例：断水時は利用不可の可能性）を静的に表示。現場のリアルタイム稼働状況の自動収集はできない。</td>
+      </tr>
+      <tr>
+        <td>4.5</td>
+        <td>行政の防災情報との連携</td>
+        <td class="status-partial">一部実装</td>
+        <td>にげまっし／金沢市防災ページへのリンクを設置。内容の自動取得・自動更新は行わない（要望書の確認事項どおり）。</td>
+      </tr>
+      <tr>
+        <td>4.6</td>
+        <td>電池消費への配慮</td>
+        <td class="status-partial">一部実装</td>
+        <td>省電力モードで位置取得の頻度・精度を抑える。端末のバッテリー残量制御やOS全体の省電力までは対象外。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>5.1〜5.3 操作性・視認性／6章 将来機能</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:12%">番号</th>
+        <th style="width:22%">要望</th>
+        <th style="width:12%">状況</th>
+        <th>できたこと／できなかったこと</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>5.1</td>
+        <td>スマホに適した画面</td>
+        <td class="status-ok">実装済み</td>
+        <td>専用のスマホ版（下部操作バー、開閉式絞込）を作成。大きなボタンと片手操作を意識。</td>
+      </tr>
+      <tr>
+        <td>5.2</td>
+        <td>文字サイズ変更</td>
+        <td class="status-ok">実装済み</td>
+        <td>標準／大を切替可能。屋外視認性のためコントラストも意識。</td>
+      </tr>
+      <tr>
+        <td>5.3</td>
+        <td>多言語対応</td>
+        <td class="status-future">将来候補</td>
+        <td>未実装。ただし種別はピクトグラム（絵の印）で言語に依存しにくくした。</td>
+      </tr>
+      <tr>
+        <td>6.1</td>
+        <td>利用者の情報投稿</td>
+        <td class="status-future">将来候補</td>
+        <td>未実装（管理者確認フローが必要）。</td>
+      </tr>
+      <tr>
+        <td>6.2</td>
+        <td>施設管理者の更新</td>
+        <td class="status-future">将来候補</td>
+        <td>未実装（権限・バックアップ等が必要）。</td>
+      </tr>
+      <tr>
+        <td>6.3</td>
+        <td>災害時モード切替</td>
+        <td class="status-ok">実装済み</td>
+        <td>給水・災害対応型自販機・指定避難場所を優先表示する切替を実装。安全性の保証機能ではない。</td>
+      </tr>
+      <tr>
+        <td>6.4</td>
+        <td>QRコードによる利用促進</td>
+        <td class="status-future">将来候補</td>
+        <td>未実装。URLは公開済みのため、紙のQRを別途作れば誘導自体は可能。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. 利用の流れ</h2>
+  <p>要望書に示された利用の流れに、現時点の実装を当てはめると次のとおりである。</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:8%">順</th>
+        <th style="width:28%">利用者の操作</th>
+        <th>システム側の動き</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>①</td>
+        <td>WebGISを開く</td>
+        <td>地図と施設データを読み込む（インターネット接続が必要）</td>
+      </tr>
+      <tr>
+        <td>②</td>
+        <td>現在地を表示</td>
+        <td>位置情報の許可を求め、許可されれば現在地を表示</td>
+      </tr>
+      <tr>
+        <td>③</td>
+        <td>施設の種類を選ぶ</td>
+        <td>選んだ種別だけピンを残す（複数選択可）</td>
+      </tr>
+      <tr>
+        <td>④</td>
+        <td>ピンや近い順から選ぶ</td>
+        <td>下部に詳細カードを表示し、地図をその施設へ寄せる</td>
+      </tr>
+      <tr>
+        <td>⑤</td>
+        <td>写真・利用条件を確認</td>
+        <td>登録済み項目を表示。未調査は「未確認」</td>
+      </tr>
+      <tr>
+        <td>⑥</td>
+        <td>徒歩ルートと所要時間を確認</td>
+        <td>「ルートを見る」で線と距離目安を表示（通信が必要）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. 技術の全体像（専門外向け）</h2>
+  <p>このWebGISは、アプリ商店から入れる専用アプリではなく、<strong>スマホやPCのブラウザで開くウェブサイト</strong>である。地図の台紙・施設の印・検索やルートなどの処理を、ブラウザ上で組み合わせて動かしている。</p>
+
+  <div class="fig">
+    <p class="fig-title">図1　システム全体のイメージ（専門外向け）</p>
+    <svg class="flow" viewBox="0 0 860 320" role="img" aria-label="システム構成図">
+      <rect class="box box-accent" x="30" y="30" width="190" height="90" rx="8"/>
+      <text class="lbl" x="125" y="68" text-anchor="middle">利用者の端末</text>
+      <text class="lbl-s" x="125" y="92" text-anchor="middle">スマホ／PCのブラウザ</text>
+
+      <rect class="box box-accent" x="280" y="30" width="250" height="90" rx="8"/>
+      <text class="lbl" x="405" y="60" text-anchor="middle">本WebGISの画面</text>
+      <text class="lbl-s" x="405" y="84" text-anchor="middle">HTML / CSS / JavaScript</text>
+      <text class="lbl-s" x="405" y="104" text-anchor="middle">地図表示ライブラリ：Leaflet</text>
+
+      <rect class="box box-data" x="600" y="20" width="230" height="70" rx="8"/>
+      <text class="lbl" x="715" y="50" text-anchor="middle">公開場所（Render）</text>
+      <text class="lbl-s" x="715" y="72" text-anchor="middle">インターネット上の置き場</text>
+
+      <rect class="box box-data" x="280" y="160" width="250" height="80" rx="8"/>
+      <text class="lbl" x="405" y="192" text-anchor="middle">施設データ</text>
+      <text class="lbl-s" x="405" y="216" text-anchor="middle">facilities.geojson（位置と属性）</text>
+
+      <rect class="box box-ext" x="30" y="160" width="190" height="80" rx="8"/>
+      <text class="lbl" x="125" y="192" text-anchor="middle">国土地理院の地図</text>
+      <text class="lbl-s" x="125" y="216" text-anchor="middle">淡色地図タイル</text>
+
+      <rect class="box box-ext" x="600" y="150" width="230" height="100" rx="8"/>
+      <text class="lbl" x="715" y="182" text-anchor="middle">外部サービス</text>
+      <text class="lbl-s" x="715" y="206" text-anchor="middle">位置情報（端末GPS）</text>
+      <text class="lbl-s" x="715" y="226" text-anchor="middle">徒歩ルート（OSRM）</text>
+
+      <line x1="220" y1="75" x2="280" y2="75" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="530" y1="75" x2="600" y2="55" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="405" y1="120" x2="405" y2="160" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="280" y1="200" x2="220" y2="200" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="530" y1="200" x2="600" y2="200" stroke="#1a1a1a" stroke-width="1.5"/>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#1a1a1a"/>
+        </marker>
+      </defs>
+    </svg>
+    <p class="fig-cap">利用者がブラウザで開くと、公開場所から画面ファイルと施設データを受け取り、国土地理院の地図や位置情報・経路サービスと組み合わせて表示する。</p>
+  </div>
+
+  <h3>4.1 たとえ話で理解する</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%">たとえ</th>
+        <th>本システムでの対応物</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>観光案内の紙地図</td>
+        <td>国土地理院の淡色地図（背景）</td>
+      </tr>
+      <tr>
+        <td>施設に貼る色付きシール</td>
+        <td>5種別のアイコン（ピン）</td>
+      </tr>
+      <tr>
+        <td>施設一覧のノート</td>
+        <td><code>facilities.geojson</code>（名前・位置・屋根の有無など）</td>
+      </tr>
+      <tr>
+        <td>自分のいる場所を指さす</td>
+        <td>端末の位置情報（GPS等）</td>
+      </tr>
+      <tr>
+        <td>道順を教えてくれる案内所</td>
+        <td>徒歩ルート計算（OSRM）</td>
+      </tr>
+      <tr>
+        <td>掲示板に地図を貼る場所</td>
+        <td>Render（インターネット上の公開場所）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5. 主要技術の解説</h2>
+
+  <h3>5.1 WebGISとは何か</h3>
+  <p>GISは「Geographic Information System（地理情報システム）」の略で、位置と情報を結びつけて扱う仕組みである。WebGISは、それをウェブブラウザで使えるようにしたものである。専用ソフトのインストールなしに、URLを開くだけで地図と施設情報を見られる点が、観光客・帰宅困難者向けという要望に合う。</p>
+
+  <h3>5.2 Leaflet（地図を動かす道具）</h3>
+  <p>Leafletは、ブラウザ上で地図を拡大・縮小・移動し、ピンを置くためのライブラリ（部品集）である。Googleマップのような完成サービスそのものではなく、「地図アプリを自作するための部品」に近い。</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%">比較</th>
+        <th>内容</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Googleマップ等</td>
+        <td>高機能だが、利用条件・費用・ロゴ表示などの制約がある場合がある</td>
+      </tr>
+      <tr>
+        <td>Leaflet＋国土地理院地図</td>
+        <td>軽量で学習しやすい。研究・公開用の構成を自分で組み立てやすい</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>本システムではLeafletを採用し、背景地図に国土地理院の淡色地図を使っている。淡色地図は施設アイコンを重ねたときに見やすい（色が主張しすぎない）ためである。</p>
+
+  <h3>5.3 施設データ（GeoJSON）</h3>
+  <p>施設の位置と説明は <code>data/facilities.geojson</code> というファイルにまとめている。GeoJSONは「位置（経度・緯度）＋名前などの属性」を一つの決まった書き方で並べたデータ形式である。表計算ソフトの一覧に近いが、地図ソフトやウェブで扱いやすい形になっている。</p>
+  <table>
+    <thead>
+      <tr>
+        <th>主な項目</th>
+        <th>意味（専門外向け）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>name</td><td>施設の名前</td></tr>
+      <tr><td>category</td><td>種別番号（1〜5）</td></tr>
+      <tr><td>coordinates</td><td>地図上の位置（経度・緯度）</td></tr>
+      <tr><td>has_roof / fee_type</td><td>屋根の有無／無料か有料か</td></tr>
+      <tr><td>disaster_status</td><td>災害時の利用に関する静的な目安</td></tr>
+      <tr><td>photo_url</td><td>写真の置き場所（未設定なら未確認）</td></tr>
+      <tr><td>surveyed_date / updated_date</td><td>現地確認日／データ更新日（別物）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.4 現在地（位置情報）</h3>
+  <p>スマホやPCに「今どこにいるか」を尋ねる機能（Geolocation）を使う。多くの場合GPSや無線の情報を組み合わせて推定する。精度は環境で変わり、屋内では荒くなることがある。本システムは精度の円も表示し、取得できない場合は地図の手動操作で使えるようにしている。</p>
+
+  <h3>5.5 徒歩ルート（OSRM）</h3>
+  <p>「ルートを見る」を押すと、外部の徒歩経路サービス（OSRMの公開エンドポイント）に「ここからあそこまで」と尋ね、返ってきた道なりの線を地図に描く。これは<strong>平常時の道路ネットワークに基づく推定</strong>であり、次の点に注意が必要である。</p>
+  <ul>
+    <li>災害で道路が寸断されていても、システムはそれを自動では知らない</li>
+    <li>通信できないとルート取得に失敗し、直線の目安表示になる</li>
+    <li>所要時間は分速80mの単純換算で、個人差や坂道を含まない</li>
+  </ul>
+
+  <h3>5.6 GitHubとRender（作り方と公開の仕組み）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%">名前</th>
+        <th>役割（専門外向け）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>GitHub</td>
+        <td>プログラムとデータの履歴を保存・共有する場所（原稿の保管庫）</td>
+      </tr>
+      <tr>
+        <td>Render</td>
+        <td>保管庫の内容をインターネットに公開する場所（掲示板に貼る係）</td>
+      </tr>
+      <tr>
+        <td>静的サイト</td>
+        <td>サーバ側で重い計算をせず、用意したファイルを配る公開方式</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>今回の更新も、変更をGitHubへ送るとRenderが自動で取りに行き、公開URLが新しい内容に差し替わる。</p>
+
+  <h3>5.7 処理の流れ（もう少し具体的に）</h3>
+  <div class="fig">
+    <p class="fig-title">図2　画面を開いてから施設を選ぶまでの流れ</p>
+    <ol>
+      <li>ブラウザがRenderから <code>index.html</code>（またはスマホ版）・CSS・JavaScriptを取得する</li>
+      <li>Leafletが国土地理院の地図画像を必要な範囲だけ読み込む</li>
+      <li><code>facilities.geojson</code> を読み、種別ごとのアイコンを置く</li>
+      <li>位置情報の許可があれば現在地を重ねる</li>
+      <li>利用者が検索・絞込・タップをすると、表示中のピンや詳細カードを更新する</li>
+      <li>「ルートを見る」でOSRMへ問い合わせ、線と距離を更新する</li>
+    </ol>
+    <p class="fig-cap">どの段階でも通信が切れると、地図画像の追加読み込みやルート取得などが制限される。</p>
+  </div>
+
+  <h2>6. PC版とスマホ版のちがい</h2>
+  <p>要望書の完成イメージ（左メニュー・上部検索・下部詳細・ルート）は共通である。画面の狭さに合わせて<strong>配置だけ</strong>を変えている。</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%">観点</th>
+        <th>PC版（/）</th>
+        <th>スマホ版（/mobile/）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>種別の選択</td>
+        <td>左側の開閉メニュー</td>
+        <td>下部「絞込」からシート表示</td>
+      </tr>
+      <tr>
+        <td>主要ボタン</td>
+        <td>左メニュー内</td>
+        <td>画面下の4ボタン（絞込／近い順／現在地／ルート）</td>
+      </tr>
+      <tr>
+        <td>注意文</td>
+        <td>ヘッダーに常時表示</td>
+        <td>「！」で開閉（地図を広く使う）</td>
+      </tr>
+      <tr>
+        <td>軽量表示の初期値</td>
+        <td>オフ</td>
+        <td>オン（通信・表示負荷を抑える）</td>
+      </tr>
+      <tr>
+        <td>目的</td>
+        <td>要望書イメージに近い全体像</td>
+        <td>片手操作と地図の広さ優先</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>7. できなかった理由と今後の課題</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%">できなかった／弱い点</th>
+        <th>主な理由</th>
+        <th>今後の方向性</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>本番の本格オフライン</td>
+        <td>地図画像の保存量・利用条件・更新方法の設計が必要</td>
+        <td>試料の知見を本番へ段階導入</td>
+      </tr>
+      <tr>
+        <td>リアルタイムの利用可否</td>
+        <td>現場センサーや管理者更新の仕組みが未整備</td>
+        <td>管理者更新（6.2）とセットで検討</td>
+      </tr>
+      <tr>
+        <td>衛星通信の制御</td>
+        <td>端末・通信事業者側の領域</td>
+        <td>「通信があれば使えるWeb」として維持</td>
+      </tr>
+      <tr>
+        <td>写真の充実</td>
+        <td>現地写真の整理・軽量化・権利確認が未完</td>
+        <td>写真を追加し <code>photo_url</code> を埋める</td>
+      </tr>
+      <tr>
+        <td>多言語・投稿・QR</td>
+        <td>要望書上も将来候補。翻訳・誤情報対策が必要</td>
+        <td>優先度を決めて段階実装</td>
+      </tr>
+      <tr>
+        <td>災害時の通行安全性</td>
+        <td>行政のリアルタイム道路情報との公式連携がない</td>
+        <td>注意表示と行政リンクを維持・拡充</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="partialbox">
+    <strong>重要な整理：</strong>本システムは「探しやすくするための地図」であり、「今すぐ安全に使えることを保証する防災指令システム」ではない。できること（探す・比べる・目安ルートを見る）と、できないこと（稼働保証・安全保証・完全オフライン運用）を分けて伝えることが、利用者保護につながる。
+  </div>
+
+  <h2>8. 用語集（専門外向け）</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%">用語</th>
+        <th>意味</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>WebGIS</td><td>ブラウザで使う地図情報システム</td></tr>
+      <tr><td>Leaflet</td><td>ブラウザで地図を動かすための部品集</td></tr>
+      <tr><td>タイル地図</td><td>地図を小さな画像の集まりとして読み込む方式</td></tr>
+      <tr><td>GeoJSON</td><td>位置と属性をまとめたデータ形式</td></tr>
+      <tr><td>GPS／位置情報</td><td>端末が推定する現在地。屋内外で精度が変わる</td></tr>
+      <tr><td>OSRM</td><td>道路ネットワークから経路を計算する仕組みの一つ</td></tr>
+      <tr><td>静的サイト</td><td>用意したファイルを配信する公開方式</td></tr>
+      <tr><td>Render</td><td>本システムの公開先サービス</td></tr>
+      <tr><td>PWA／オフライン</td><td>事前保存して通信なしでも一部使える考え方。本番は限定的</td></tr>
+      <tr><td>直線距離と道路距離</td><td>鳥が飛ぶ距離と、道なりに歩く距離。後者の方が長いことが多い</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <p>本資料は《WebGIS システム概要・機能要望書》への実装対応状況を、専門外の読者にも説明するために作成したものである。</p>
+    <p>公開URL：https://kanazawa-facility-map.onrender.com/ ／ スマホ版：https://kanazawa-facility-map.onrender.com/mobile/</p>
+    <p>HTML版：docs/WebGIS_機能実装状況と技術説明.html ／ PDF版：同フォルダ内のPDF</p>
+  </footer>
+</body>
+</html>
