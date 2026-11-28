@@ -17,7 +17,8 @@
         "has_roof": "あり",
         "fee_type": "無料",
         "evacuation_type": null,
-        "notes": "動作確認用の架空データです。",
+        "disaster_status": "断水時は利用不可の可能性",
+        "notes": "動作確認用の架空データです。屋根下にあり、日差しを避けやすい想定です。",
         "surveyed_date": "2026-10-12",
         "updated_date": "2026-11-15"
       }
@@ -38,6 +39,7 @@
         "has_roof": null,
         "fee_type": "無料",
         "evacuation_type": null,
+        "disaster_status": "断水時は利用不可の可能性",
         "notes": "",
         "surveyed_date": null,
         "updated_date": "2026-09-01"
@@ -59,6 +61,7 @@
         "has_roof": "あり",
         "fee_type": "有料",
         "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
         "notes": "飲料の自動販売機という想定の架空データです。",
         "surveyed_date": "2026-10-18",
         "updated_date": "2026-11-15"
@@ -80,6 +83,7 @@
         "has_roof": "なし",
         "fee_type": "有料",
         "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
         "notes": "屋根はないという想定の架空データです。",
         "surveyed_date": "2026-09-28",
         "updated_date": "2026-10-01"
@@ -101,7 +105,8 @@
         "has_roof": "あり",
         "fee_type": "有料",
         "evacuation_type": null,
-        "notes": "災害対応の表示がある、という想定の架空データです。",
+        "disaster_status": "災害時無料提供の可能性（保証なし）",
+        "notes": "災害対応の表示がある、という想定の架空データです。稼働は保証しません。",
         "surveyed_date": "2026-10-12",
         "updated_date": "2026-11-15"
       }
@@ -122,6 +127,7 @@
         "has_roof": "なし",
         "fee_type": "有料",
         "evacuation_type": null,
+        "disaster_status": "災害時無料提供の可能性（保証なし）",
         "notes": "動作確認用の架空データです。",
         "surveyed_date": "2026-08-03",
         "updated_date": "2026-08-10"
@@ -143,8 +149,31 @@
         "has_roof": "あり",
         "fee_type": "無料",
         "evacuation_type": null,
-        "notes": "誰でもトイレがある、という想定の架空データです。",
+        "disaster_status": "断水時は衛生面に注意",
+        "notes": "誰でも使えるトイレがある、という想定の架空データです。",
         "surveyed_date": "2026-10-12",
+        "updated_date": "2026-11-15"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6625, 36.5628]
+      },
+      "properties": {
+        "id": "tc-02",
+        "name": "兼六園下公衆トイレ（確認用）",
+        "category": 4,
+        "data_source": "現地調査",
+        "photo_url": null,
+        "available_hours": "終日",
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "disaster_status": "利用可（想定）",
+        "notes": "完成イメージ確認用の架空データです。",
+        "surveyed_date": "2026-10-20",
         "updated_date": "2026-11-15"
       }
     },
@@ -155,7 +184,7 @@
         "coordinates": [136.6578, 36.572]
       },
       "properties": {
-        "id": "tc-02",
+        "id": "tc-03",
         "name": "近江町市場の公衆トイレ（確認用）",
         "category": 4,
         "data_source": "自治体公開資料",
@@ -164,6 +193,7 @@
         "has_roof": "あり",
         "fee_type": "無料",
         "evacuation_type": null,
+        "disaster_status": "営業時間外は利用不可の可能性",
         "notes": "市場の営業時間外は使えない可能性がある、という想定の架空データです。",
         "surveyed_date": null,
         "updated_date": "2026-07-15"
@@ -185,6 +215,7 @@
         "has_roof": "あり",
         "fee_type": "無料",
         "evacuation_type": "指定緊急避難場所・指定避難所（確認用の仮区分）",
+        "disaster_status": "開設状況は行政情報で確認",
         "notes": "実在の施設ではありません。平時の指定と、災害時の開設は別です。",
         "surveyed_date": null,
         "updated_date": "2026-04-01"
@@ -206,6 +237,7 @@
         "has_roof": "あり",
         "fee_type": null,
         "evacuation_type": "指定緊急避難場所（確認用の仮区分）",
+        "disaster_status": "開設状況は行政情報で確認",
         "notes": "実在の施設ではありません。",
         "surveyed_date": null,
         "updated_date": "2026-04-01"

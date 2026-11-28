@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="金沢城周辺の給水・トイレ・避難場所などを、スマートフォン向けに探しやすいWebGISです。">
+  <meta name="theme-color" content="#0b3d6e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>金沢城周辺マップ（スマホ版）</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="lite-mode">
+  <h1 class="visually-hidden">金沢城周辺 災害時の熱中症対策施設マップ（スマホ版）</h1>
+  <noscript>
+    <p class="noscript">JavaScriptが無効です。地図を表示するには有効にしてください。災害時は金沢市の公式情報を優先してください。</p>
+  </noscript>
+
+  <header id="app-header" class="app-header">
+    <div class="header-row">
+      <button type="button" id="toggle-caution" class="icon-btn" aria-expanded="false" aria-controls="caution-panel" title="注意">
+        <span aria-hidden="true">！</span>
+        <span class="visually-hidden">注意の表示切替</span>
+      </button>
+      <div class="brand">
+        <p class="brand-title">金沢城周辺 災害時施設マップ</p>
+        <p class="brand-sub">給水・休憩・トイレ・避難場所</p>
+      </div>
+      <button type="button" id="open-settings" class="icon-btn" title="表示設定" aria-haspopup="dialog">
+        <span aria-hidden="true">⚙</span>
+        <span class="visually-hidden">表示設定</span>
+      </button>
+    </div>
+
+    <div id="caution-panel" class="caution-panel" hidden>
+      <p role="note">停電・断水でも使える施設を想定した地図です。利用可否や道路の安全は保証しません。行政の最新情報を優先してください。</p>
+    </div>
+
+    <form id="search-form" class="search-form" role="search">
+      <label class="visually-hidden" for="search-input">施設を検索</label>
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input id="search-input" type="search" name="q" placeholder="トイレ、給水、自販機…" autocomplete="off" enterkeyhint="search">
+      <button type="button" id="clear-search" class="clear-search" hidden aria-label="検索をクリア">×</button>
+    </form>
+  </header>
+
+  <div id="map" role="region" aria-label="金沢城周辺の施設地図"></div>
+
+  <div class="map-overlays" aria-live="polite">
+    <p id="result-count" class="result-pill">読み込み中…</p>
+    <button type="button" id="locate-float" class="float-btn" title="現在地へ" aria-label="現在地へ">◎</button>
+  </div>
+
+  <section id="detail-panel" class="detail-panel" hidden aria-live="polite">
+    <div class="detail-inner" id="detail-inner"></div>
+  </section>
+
+  <nav id="dock" class="dock" aria-label="主要操作">
+    <button type="button" id="open-filters" class="dock-btn" aria-haspopup="dialog">
+      <span class="dock-ico" aria-hidden="true">☰</span>
+      絞込
+    </button>
+    <button type="button" id="open-list" class="dock-btn">
+      <span class="dock-ico" aria-hidden="true">≡</span>
+      近い順
+    </button>
+    <button type="button" id="locate" class="dock-btn dock-main">
+      <span class="dock-ico" aria-hidden="true">◎</span>
+      現在地
+    </button>
+    <button type="button" id="show-route-mode" class="dock-btn">
+      <span class="dock-ico" aria-hidden="true">↗</span>
+      ルート
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="assertive" aria-atomic="true"></div>
+
+  <dialog id="filter-dialog" class="sheet-dialog" aria-labelledby="filter-title">
+    <div class="sheet">
+      <div class="sheet-scroll">
+        <div class="handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <h2 id="filter-title">表示する施設</h2>
+          <button type="button" id="show-all" class="text-btn">すべて</button>
+        </div>
+        <p class="hint">複数選べます。地図を広く使うときは閉じます。</p>
+        <div id="category-filters" class="category-list" role="group" aria-label="施設の種類"></div>
+        <h3 class="side-sub">条件で絞り込み</h3>
+        <div id="condition-filters" class="chip-row" role="group" aria-label="利用条件"></div>
+        <button type="button" id="open-safety" class="linkish">行政の防災情報を開く</button>
+        <a class="linkish" href="../">PC版を開く</a>
+        <a class="linkish" href="../sample-resilience/">オフライン検証試料</a>
+      </div>
+      <button type="button" id="close-filters" class="btn-close">閉じる</button>
+    </div>
+  </dialog>
+
+  <dialog id="list-dialog" class="sheet-dialog" aria-labelledby="list-title">
+    <div class="sheet">
+      <div class="sheet-scroll" id="list-sheet"></div>
+      <button type="button" id="close-list" class="btn-close">閉じる</button>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="sheet-dialog" aria-labelledby="settings-title">
+    <div class="sheet">
+      <div class="sheet-scroll">
+        <div class="handle" aria-hidden="true"></div>
+        <h2 id="settings-title">表示設定</h2>
+        <p class="hint">見やすさと、通信・電池への配慮です。</p>
+        <div class="setting-row"><span>文字サイズ</span><button type="button" id="text-size" aria-pressed="false">標準</button></div>
+        <div class="setting-row"><span>軽量表示（写真を省く）</span><button type="button" id="lite-mode" aria-pressed="true">オン</button></div>
+        <div class="setting-row"><span>省電力（位置取得を控えめに）</span><button type="button" id="power-mode" aria-pressed="false">オフ</button></div>
+        <div class="setting-row"><span>災害時モード</span><button type="button" id="disaster-mode" aria-pressed="false">オフ</button></div>
+        <p class="hint">災害時モードでも、施設の稼働や道路の安全は保証しません。</p>
+      </div>
+      <button type="button" id="close-settings" class="btn-close">閉じる</button>
+    </div>
+  </dialog>
+
+  <dialog id="safety-dialog" class="sheet-dialog" aria-labelledby="safety-title">
+    <div class="sheet">
+      <div class="sheet-scroll">
+        <div class="handle" aria-hidden="true"></div>
+        <h2 id="safety-title">行政の防災情報</h2>
+        <p class="hint">金沢市の公式サイトです。内容の自動取得はしません。災害時はこちらを優先してください。</p>
+        <div class="safety-links">
+          <a href="https://www4.city.kanazawa.lg.jp/soshikikarasagasu/naisuiseibika/gyomuannai/1/1/1/1/26741.html" target="_blank" rel="noopener noreferrer">にげまっしを開く</a>
+          <a href="https://www4.city.kanazawa.lg.jp/kurashi_tetsuzuki/anzen_anshin/bosai/index.html" target="_blank" rel="noopener noreferrer">金沢市の防災ページを開く</a>
+        </div>
+      </div>
+      <button type="button" id="close-safety" class="btn-close">閉じる</button>
+    </div>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

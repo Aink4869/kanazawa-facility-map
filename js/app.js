@@ -1,24 +1,63 @@
 const FALLBACK = { lat: 36.5658, lng: 136.6596 };
 const NEAR_METERS = 3000;
 const WALK_METERS_PER_MINUTE = 80;
-const TEXT_SIZE_KEY = "kanazawa-facility-text-size";
+const STORAGE_KEY = "kanazawa-webgis-prefs-v1";
 const PLACEHOLDER = new URL("../assets/placeholder.svg", import.meta.url).href;
 const DATA_URL = new URL("../data/facilities.geojson", import.meta.url);
+const OSRM_URL = "https://router.project-osrm.org/route/v1/foot";
 
 const CATEGORIES = [
-  { id: 1, label: "水飲み場", color: "#084E96" },
-  { id: 2, label: "一般自動販売機", color: "#8A3C00" },
-  { id: 3, label: "災害対応型自動販売機", color: "#8E0015" },
-  { id: 4, label: "公衆トイレ", color: "#085C42" },
-  { id: 5, label: "指定避難場所", color: "#3F1278" }
+  {
+    id: 1,
+    label: "水飲み場",
+    short: "給水",
+    desc: "水の補給・水分補給",
+    color: "#084E96",
+    keywords: ["水飲み場", "給水", "水", "みず"]
+  },
+  {
+    id: 2,
+    label: "一般自動販売機",
+    short: "一般自販機",
+    desc: "飲料の購入",
+    color: "#8A3C00",
+    keywords: ["自動販売機", "自販機", "一般", "じはんき"]
+  },
+  {
+    id: 3,
+    label: "災害対応型自動販売機",
+    short: "災害対応型自販機",
+    desc: "停電時等の非常時利用を想定",
+    color: "#8E0015",
+    keywords: ["災害対応", "災害", "自販機", "自動販売機"]
+  },
+  {
+    id: 4,
+    label: "公衆トイレ",
+    short: "公衆トイレ",
+    desc: "トイレ・手洗い",
+    color: "#085C42",
+    keywords: ["トイレ", "公衆トイレ", "便所", "restroom", "toilet"]
+  },
+  {
+    id: 5,
+    label: "指定避難場所",
+    short: "指定避難場所",
+    desc: "一時的な避難・待機",
+    color: "#3F1278",
+    keywords: ["避難", "避難場所", "指定避難", "shelter"]
+  }
 ];
 
 const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((cat) => [cat.id, cat]));
+const DISASTER_PRIORITY = new Set([1, 3, 5]);
 
 const state = {
   categories: new Set(CATEGORIES.map((cat) => cat.id)),
   roof: false,
   free: false,
+  nearOnly: false,
+  query: "",
   features: [],
   markers: new Map(),
   selectedId: null,
@@ -29,7 +68,14 @@ const state = {
   locating: false,
   pendingExplicit: false,
   farNoticeShown: false,
-  initialLocationNoticeShown: false
+  initialLocationNoticeShown: false,
+  routeLayer: null,
+  routeMeta: null,
+  watchId: null,
+  liteMode: false,
+  powerMode: false,
+  disasterMode: false,
+  menuOpen: true
 };
 
 let map = null;
@@ -37,10 +83,14 @@ let facilityLayer = null;
 let userLayer = null;
 let syncLayout = () => {};
 let toastTimer = 0;
+let routeAbort = null;
 
-const detailDialog = document.querySelector("#detail-dialog");
 const listDialog = document.querySelector("#list-dialog");
+const settingsDialog = document.querySelector("#settings-dialog");
 const safetyDialog = document.querySelector("#safety-dialog");
+const detailPanel = document.querySelector("#detail-panel");
+const sideMenu = document.querySelector("#side-menu");
+const menuBackdrop = document.querySelector("#menu-backdrop");
 
 function isBlank(value) {
   return value === null || value === undefined || String(value).trim() === "";
@@ -58,9 +108,7 @@ function appendValue(parent, value) {
     parent.append(unknownBadge());
     return;
   }
-  const text = document.createElement("span");
-  text.textContent = String(value);
-  parent.append(text);
+  parent.append(document.createTextNode(String(value)));
 }
 
 function escapeHtml(value) {
@@ -134,6 +182,35 @@ function notify(message) {
   }, 6500);
 }
 
+function loadPrefs() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    state.liteMode = Boolean(data.liteMode);
+    state.powerMode = Boolean(data.powerMode);
+    state.disasterMode = Boolean(data.disasterMode);
+    if (data.textSize === "large") {
+      document.documentElement.dataset.textSize = "large";
+    }
+  } catch (error) {
+    /* ignore */
+  }
+}
+
+function savePrefs() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      liteMode: state.liteMode,
+      powerMode: state.powerMode,
+      disasterMode: state.disasterMode,
+      textSize: document.documentElement.dataset.textSize === "large" ? "large" : "normal"
+    }));
+  } catch (error) {
+    /* ignore */
+  }
+}
+
 function svgFor(cat) {
   const fill = cat.color;
   const common = 'viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"';
@@ -165,170 +242,28 @@ function svgFor(cat) {
   return `<svg ${common}>${body}</svg>`;
 }
 
-function locationSvg() {
-  return `<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">
-    <circle cx="24" cy="24" r="16" fill="#d6e6f8" stroke="#084E96" stroke-width="2"/>
-    <circle cx="24" cy="24" r="7" fill="#084E96" stroke="#ffffff" stroke-width="3"/>
-  </svg>`;
-}
-
-function renderLegend() {
-  const list = document.querySelector("#legend-list");
-  list.replaceChildren();
-  for (const cat of CATEGORIES) {
-    const item = document.createElement("li");
-    item.insertAdjacentHTML("beforeend", svgFor(cat));
-    const label = document.createElement("span");
-    label.textContent = cat.label;
-    item.append(label);
-    list.append(item);
-  }
-  const here = document.createElement("li");
-  here.insertAdjacentHTML("beforeend", locationSvg());
-  const hereLabel = document.createElement("span");
-  hereLabel.textContent = "現在地";
-  here.append(hereLabel);
-  list.append(here);
-}
-
-function makeChip(label) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "chip";
-  const check = document.createElement("span");
-  check.className = "check";
-  check.setAttribute("aria-hidden", "true");
-  const text = document.createElement("span");
-  text.className = "label";
-  text.textContent = label;
-  button.append(check, text);
-  return button;
-}
-
-function renderCategoryButtons() {
-  const row = document.querySelector("#category-filters");
-  row.replaceChildren();
-  for (const cat of CATEGORIES) {
-    const button = makeChip(cat.label);
-    button.dataset.category = String(cat.id);
-    button.style.setProperty("--chip", cat.color);
-    button.setAttribute("aria-label", cat.label);
-    button.insertAdjacentHTML("afterbegin", svgFor(cat));
-    button.addEventListener("click", () => toggleCategory(cat.id));
-    row.append(button);
-  }
-  syncFilterButtons();
-}
-
-function setupConditionFilters() {
-  const row = document.querySelector("#condition-filters");
-  const label = document.querySelector("#condition-label");
-  row.replaceChildren();
-  const specs = [];
-  if (state.features.some((feature) => feature.properties.has_roof === "あり")) {
-    specs.push({ key: "roof", label: "屋根あり" });
-  }
-  if (state.features.some((feature) => feature.properties.fee_type === "無料")) {
-    specs.push({ key: "free", label: "無料" });
-  }
-  label.hidden = specs.length === 0;
-  for (const spec of specs) {
-    const button = makeChip(spec.label);
-    button.dataset.key = spec.key;
-    button.style.setProperty("--chip", "#1a1a1a");
-    button.addEventListener("click", () => {
-      state[spec.key] = !state[spec.key];
-      syncFilterButtons();
-      syncMarkers();
-    });
-    row.append(button);
-  }
-  syncFilterButtons();
-}
-
-function syncFilterButtons() {
-  document.querySelectorAll("#category-filters .chip").forEach((button) => {
-    const id = Number(button.dataset.category);
-    button.setAttribute("aria-pressed", state.categories.has(id) ? "true" : "false");
-  });
-  document.querySelectorAll("#condition-filters .chip").forEach((button) => {
-    button.setAttribute("aria-pressed", state[button.dataset.key] ? "true" : "false");
-  });
-}
-
-function toggleCategory(id) {
-  if (state.categories.has(id)) state.categories.delete(id);
-  else state.categories.add(id);
-  syncFilterButtons();
-  syncMarkers();
-}
-
-function showAll() {
-  state.categories = new Set(CATEGORIES.map((cat) => cat.id));
-  state.roof = false;
-  state.free = false;
-  syncFilterButtons();
-  syncMarkers();
-}
-
-function isVisible(feature) {
-  const props = feature.properties;
-  if (!state.categories.has(Number(props.category))) return false;
-  if (state.roof && props.has_roof !== "あり") return false;
-  if (state.free && props.fee_type !== "無料") return false;
-  return true;
-}
-
-function visibleFeatures() {
-  return state.features.filter(isVisible);
-}
-
-function updateCount() {
-  const count = document.querySelector("#result-count");
-  const total = state.features.length;
-  const shown = visibleFeatures().length;
-  if (!total) {
-    count.textContent = "施設データを読み込めませんでした。";
-    return;
-  }
-  count.textContent = shown === total
-    ? `${shown}件を表示中`
-    : `${shown}件を表示中（全${total}件）。種別を選ぶか、「すべて表示」を押すと戻せます。`;
-}
-
-function storedTextSize() {
-  try {
-    return localStorage.getItem(TEXT_SIZE_KEY) === "large" ? "large" : "normal";
-  } catch (error) {
-    return "normal";
-  }
-}
-
-function applyTextSize(size) {
-  const large = size === "large";
-  document.documentElement.dataset.textSize = large ? "large" : "normal";
-  const button = document.querySelector("#text-size");
-  button.setAttribute("aria-pressed", large ? "true" : "false");
-  button.textContent = large ? "文字サイズ: 大" : "文字サイズ: 標準";
-  try {
-    localStorage.setItem(TEXT_SIZE_KEY, large ? "large" : "normal");
-  } catch (error) {
-    /* 保存できなくても表示の切り替えは続ける */
-  }
+function setMenuOpen(open) {
+  state.menuOpen = open;
+  document.body.classList.toggle("menu-closed", !open);
+  document.querySelector("#toggle-menu").setAttribute("aria-expanded", open ? "true" : "false");
+  const narrow = window.matchMedia("(max-width: 859px)").matches;
+  menuBackdrop.hidden = !(open && narrow);
   syncLayout();
 }
 
 function observeLayout() {
-  const chrome = document.querySelector("#top-chrome");
-  const dock = document.querySelector("#dock");
+  const header = document.querySelector("#app-header");
   const apply = () => {
-    document.documentElement.style.setProperty("--chrome-h", `${chrome.offsetHeight}px`);
-    document.documentElement.style.setProperty("--dock-h", `${dock.offsetHeight}px`);
-    if (map) map.invalidateSize();
+    document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+    const detailH = detailPanel.hidden ? 0 : detailPanel.offsetHeight;
+    document.documentElement.style.setProperty("--detail-h", `${detailH}px`);
+    if (map) map.invalidateSize({ animate: false });
   };
   const observer = new ResizeObserver(apply);
-  observer.observe(chrome);
-  observer.observe(dock);
+  observer.observe(header);
+  observer.observe(detailPanel);
+  observer.observe(sideMenu);
+  window.addEventListener("resize", apply);
   syncLayout = apply;
   apply();
 }
@@ -337,7 +272,7 @@ function moveTo(latlng, zoom) {
   const targetZoom = zoom ?? Math.max(map.getZoom(), 16);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduced) map.setView(latlng, targetZoom);
-  else map.flyTo(latlng, targetZoom, { duration: 0.6 });
+  else map.flyTo(latlng, targetZoom, { duration: 0.55 });
 }
 
 function createMap() {
@@ -347,7 +282,7 @@ function createMap() {
   });
   map.setView([FALLBACK.lat, FALLBACK.lng], 15);
   L.control.zoom({
-    position: "topright",
+    position: "bottomright",
     zoomInTitle: "拡大",
     zoomOutTitle: "縮小"
   }).addTo(map);
@@ -358,8 +293,14 @@ function createMap() {
   }).addTo(map);
   facilityLayer = L.layerGroup().addTo(map);
   userLayer = L.layerGroup().addTo(map);
+  state.routeLayer = L.layerGroup().addTo(map);
   map.on("dragstart", () => {
     state.userInteracted = true;
+  });
+  map.on("click", () => {
+    if (window.matchMedia("(max-width: 859px)").matches && state.menuOpen) {
+      setMenuOpen(false);
+    }
   });
 }
 
@@ -381,33 +322,102 @@ function drawUser() {
     radius: 8,
     color: "#ffffff",
     weight: 3,
-    fillColor: "#084E96",
+    fillColor: "#1a73e8",
     fillOpacity: 1,
     interactive: false
   }).bindTooltip("現在地", {
     direction: "top",
     opacity: 1,
-    className: "map-tip"
+    className: "map-tip",
+    permanent: true,
+    offset: [0, -10]
   }).addTo(userLayer);
+}
+
+function clearRoute() {
+  if (routeAbort) {
+    routeAbort.abort();
+    routeAbort = null;
+  }
+  state.routeMeta = null;
+  if (state.routeLayer) state.routeLayer.clearLayers();
+}
+
+function drawRouteLine(latlngs, dashed = false) {
+  state.routeLayer.clearLayers();
+  L.polyline(latlngs, {
+    color: "#1a73e8",
+    weight: 5,
+    opacity: 0.92,
+    dashArray: dashed ? "8 10" : null,
+    lineJoin: "round",
+    lineCap: "round"
+  }).addTo(state.routeLayer);
+}
+
+async function fetchWalkingRoute(from, to) {
+  const url = `${OSRM_URL}/${from.lng},${from.lat};${to.lng},${to.lat}?overview=full&geometries=geojson`;
+  routeAbort = new AbortController();
+  const response = await fetch(url, { signal: routeAbort.signal });
+  if (!response.ok) throw new Error("route-http");
+  const data = await response.json();
+  const route = data?.routes?.[0];
+  if (!route?.geometry?.coordinates?.length) throw new Error("route-empty");
+  const latlngs = route.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
+  return {
+    latlngs,
+    meters: route.distance,
+    kind: "road"
+  };
+}
+
+async function showRouteTo(feature) {
+  if (!map) return;
+  const origin = currentOrigin();
+  const dest = pointOf(feature);
+  clearRoute();
+
+  const straight = straightLineMeters(origin.latlng, dest);
+  drawRouteLine([[origin.latlng.lat, origin.latlng.lng], [dest.lat, dest.lng]], true);
+  state.routeMeta = { meters: straight, kind: "straight" };
+  updateDetailDistance(feature);
+
+  try {
+    const route = await fetchWalkingRoute(origin.latlng, dest);
+    drawRouteLine(route.latlngs, false);
+    state.routeMeta = route;
+    updateDetailDistance(feature);
+    const bounds = L.latLngBounds(route.latlngs);
+    const padBottom = detailPanel.hidden ? 24 : Math.max(24, detailPanel.offsetHeight * 0.55);
+    map.fitBounds(bounds, {
+      paddingTopLeft: [24, 24],
+      paddingBottomRight: [24, padBottom],
+      maxZoom: 17,
+      animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    });
+    notify(origin.kind === "user"
+      ? "道路に沿った徒歩ルートを表示しました（推定値です）。"
+      : "地図の中心からの徒歩ルートを表示しました。現在地取得後はより正確になります。");
+  } catch (error) {
+    if (error?.name === "AbortError") return;
+    notify("道路ルートを取得できませんでした。直線の目安を表示しています。");
+    moveTo(dest, Math.max(map.getZoom(), 16));
+  }
 }
 
 function fitInitial() {
   if (!map || state.features.length === 0 || state.userInteracted) return;
-  const latlngs = state.features.map((feature) => {
+  const visible = visibleFeatures();
+  const source = visible.length ? visible : state.features;
+  const latlngs = source.map((feature) => {
     const point = pointOf(feature);
     return [point.lat, point.lng];
   });
   if (state.userLatLng && straightLineMeters(state.userLatLng, FALLBACK) <= NEAR_METERS) {
     latlngs.push([state.userLatLng.lat, state.userLatLng.lng]);
   }
-  const dock = Number.parseFloat(
-    getComputedStyle(document.documentElement).getPropertyValue("--dock-h")
-  ) || 220;
-  const mapHeight = map.getSize().y || 400;
-  const bottomPad = Math.min(dock, Math.max(72, mapHeight * 0.34));
   map.fitBounds(latlngs, {
-    paddingTopLeft: [16, 16],
-    paddingBottomRight: [16, bottomPad],
+    padding: [28, 28],
     maxZoom: 16,
     animate: false
   });
@@ -425,14 +435,31 @@ function handlePosition(latlng, accuracy, explicit) {
     fitInitial();
   } else if (!state.farNoticeShown) {
     state.farNoticeShown = true;
-    notify("現在地を取得しました。施設データは金沢城公園周辺のため、地図はそちらを表示しています。「現在地へ」で現在地に移動できます。");
+    notify("現在地を取得しました。施設データは金沢城周辺のため、地図はそちらを表示しています。「現在地」で移動できます。");
   }
-  refreshOpenPanels();
+  if (state.selectedFeature && !detailPanel.hidden) updateDetailDistance(state.selectedFeature);
+  if (listDialog.open) renderList();
+  if (state.nearOnly) syncMarkers();
+}
+
+function geoOptions(explicit) {
+  if (state.powerMode) {
+    return {
+      enableHighAccuracy: false,
+      timeout: 12000,
+      maximumAge: explicit ? 60000 : 300000
+    };
+  }
+  return {
+    enableHighAccuracy: true,
+    timeout: 10000,
+    maximumAge: explicit ? 0 : 15000
+  };
 }
 
 function requestLocation(explicit) {
   if (!navigator.geolocation) {
-    notify("この端末では位置情報を利用できません。金沢城公園を中心に、地図を手動で操作してください。");
+    notify("この端末では位置情報を利用できません。地図を手動で操作してください。");
     return;
   }
   if (explicit) state.pendingExplicit = true;
@@ -461,10 +488,29 @@ function requestLocation(explicit) {
       }
       if (!state.initialLocationNoticeShown || shouldMove) {
         state.initialLocationNoticeShown = true;
-        notify("現在地を取得できていません。位置情報の許可を確認するか、金沢城公園を中心に地図を手動で操作してください。");
+        notify("現在地を取得できていません。位置情報の許可を確認するか、地図を手動で操作してください。");
       }
     },
-    { enableHighAccuracy: true, timeout: 10000, maximumAge: askedExplicitly ? 0 : 15000 }
+    geoOptions(askedExplicitly)
+  );
+}
+
+function setupWatch() {
+  if (state.watchId !== null && navigator.geolocation?.clearWatch) {
+    navigator.geolocation.clearWatch(state.watchId);
+    state.watchId = null;
+  }
+  if (!navigator.geolocation?.watchPosition || state.powerMode) return;
+  state.watchId = navigator.geolocation.watchPosition(
+    (position) => {
+      handlePosition(
+        { lat: position.coords.latitude, lng: position.coords.longitude },
+        position.coords.accuracy,
+        false
+      );
+    },
+    () => {},
+    { enableHighAccuracy: true, maximumAge: 20000, timeout: 20000 }
   );
 }
 
@@ -481,9 +527,7 @@ function validFeature(feature) {
 }
 
 async function loadFacilities() {
-  if (location.protocol === "file:") {
-    throw new Error("file");
-  }
+  if (location.protocol === "file:") throw new Error("file");
   const response = await fetch(DATA_URL);
   if (!response.ok) throw new Error("http");
   const data = await response.json();
@@ -491,6 +535,166 @@ async function loadFacilities() {
     throw new Error("shape");
   }
   return data.features.filter(validFeature);
+}
+
+function matchesQuery(feature) {
+  const q = state.query.trim().toLowerCase();
+  if (!q) return true;
+  const props = feature.properties;
+  const cat = CATEGORY_BY_ID[Number(props.category)];
+  const hay = [
+    props.name,
+    cat.label,
+    cat.short,
+    ...(cat.keywords || []),
+    props.notes,
+    props.fee_type,
+    props.has_roof,
+    props.disaster_status
+  ].filter(Boolean).join(" ").toLowerCase();
+  return hay.includes(q);
+}
+
+function isVisible(feature) {
+  const props = feature.properties;
+  const catId = Number(props.category);
+  if (!state.categories.has(catId)) return false;
+  if (state.disasterMode && !DISASTER_PRIORITY.has(catId) && state.categories.size > 0) {
+    /* disaster mode still respects explicit category toggles; default set already filtered */
+  }
+  if (state.roof && props.has_roof !== "あり") return false;
+  if (state.free && props.fee_type !== "無料") return false;
+  if (!matchesQuery(feature)) return false;
+  if (state.nearOnly) {
+    const origin = currentOrigin();
+    if (straightLineMeters(origin.latlng, pointOf(feature)) > 800) return false;
+  }
+  return true;
+}
+
+function visibleFeatures() {
+  return state.features.filter(isVisible);
+}
+
+function updateCount() {
+  const count = document.querySelector("#result-count");
+  const total = state.features.length;
+  const shown = visibleFeatures().length;
+  if (!total) {
+    count.textContent = "施設データを読み込めませんでした。";
+    return;
+  }
+  if (state.query.trim()) {
+    count.textContent = `検索結果 ${shown}件（全${total}件）`;
+    return;
+  }
+  count.textContent = shown === total
+    ? `${shown}件を表示中`
+    : `${shown}件を表示中（全${total}件）`;
+}
+
+function renderCategoryButtons() {
+  const root = document.querySelector("#category-filters");
+  root.replaceChildren();
+  for (const cat of CATEGORIES) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "cat-item";
+    button.dataset.category = String(cat.id);
+    button.setAttribute("aria-pressed", state.categories.has(cat.id) ? "true" : "false");
+    button.insertAdjacentHTML("beforeend", svgFor(cat));
+    const copy = document.createElement("span");
+    copy.className = "cat-copy";
+    const name = document.createElement("span");
+    name.className = "cat-name";
+    name.textContent = cat.short;
+    const desc = document.createElement("span");
+    desc.className = "cat-desc";
+    desc.textContent = cat.desc;
+    copy.append(name, desc);
+    const check = document.createElement("span");
+    check.className = "cat-check";
+    check.setAttribute("aria-hidden", "true");
+    button.append(copy, check);
+    button.addEventListener("click", () => toggleCategory(cat.id));
+    root.append(button);
+  }
+}
+
+function setupConditionFilters() {
+  const row = document.querySelector("#condition-filters");
+  row.replaceChildren();
+  const specs = [];
+  if (state.features.some((feature) => feature.properties.has_roof === "あり")) {
+    specs.push({ key: "roof", label: "屋根あり" });
+  }
+  if (state.features.some((feature) => feature.properties.fee_type === "無料")) {
+    specs.push({ key: "free", label: "無料" });
+  }
+  specs.push({ key: "nearOnly", label: "現在地から近い" });
+  for (const spec of specs) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip";
+    button.dataset.key = spec.key;
+    button.textContent = spec.label;
+    button.setAttribute("aria-pressed", state[spec.key] ? "true" : "false");
+    button.addEventListener("click", () => {
+      state[spec.key] = !state[spec.key];
+      if (spec.key === "nearOnly" && state.nearOnly && !state.userLatLng) {
+        notify("現在地が未取得のため、地図の中心から近い施設を表示します。");
+      }
+      syncFilterButtons();
+      syncMarkers();
+    });
+    row.append(button);
+  }
+}
+
+function syncFilterButtons() {
+  document.querySelectorAll("#category-filters .cat-item").forEach((button) => {
+    const id = Number(button.dataset.category);
+    button.setAttribute("aria-pressed", state.categories.has(id) ? "true" : "false");
+  });
+  document.querySelectorAll("#condition-filters .chip").forEach((button) => {
+    button.setAttribute("aria-pressed", state[button.dataset.key] ? "true" : "false");
+  });
+}
+
+function toggleCategory(id) {
+  if (state.categories.has(id)) state.categories.delete(id);
+  else state.categories.add(id);
+  syncFilterButtons();
+  syncMarkers();
+}
+
+function applyDisasterMode(on) {
+  state.disasterMode = on;
+  if (on) {
+    state.categories = new Set(DISASTER_PRIORITY);
+  } else {
+    state.categories = new Set(CATEGORIES.map((cat) => cat.id));
+  }
+  syncFilterButtons();
+  syncMarkers();
+  savePrefs();
+}
+
+function showAll() {
+  state.categories = new Set(
+    state.disasterMode ? DISASTER_PRIORITY : CATEGORIES.map((cat) => cat.id)
+  );
+  state.roof = false;
+  state.free = false;
+  state.nearOnly = false;
+  state.query = "";
+  const input = document.querySelector("#search-input");
+  input.value = "";
+  document.querySelector("#clear-search").hidden = true;
+  syncFilterButtons();
+  syncMarkers();
+  clearRoute();
+  closeDetail();
 }
 
 function prepareMarkerElement(marker, feature) {
@@ -532,8 +736,8 @@ function createMarkers() {
       icon: L.divIcon({
         className: "facility-marker",
         html: svgFor(cat),
-        iconSize: [48, 48],
-        iconAnchor: [24, 24]
+        iconSize: [44, 44],
+        iconAnchor: [22, 22]
       }),
       keyboard: false,
       riseOnHover: true
@@ -542,7 +746,7 @@ function createMarkers() {
     marker.on("add", () => prepareMarkerElement(marker, feature));
     marker.bindTooltip(escapeHtml(feature.properties.name), {
       direction: "top",
-      offset: [0, -16],
+      offset: [0, -14],
       opacity: 1,
       className: "map-tip"
     });
@@ -560,26 +764,10 @@ function syncMarkers() {
     if (!visible && shown) facilityLayer.removeLayer(marker);
   }
   updateCount();
-  if (state.selectedFeature && !isVisible(state.selectedFeature) && detailDialog.open) {
-    detailDialog.close();
+  if (state.selectedFeature && !isVisible(state.selectedFeature)) {
+    closeDetail();
   }
   if (listDialog.open) renderList();
-}
-
-function addRow(dl, label, value) {
-  const dt = document.createElement("dt");
-  dt.textContent = label;
-  const dd = document.createElement("dd");
-  appendValue(dd, value);
-  dl.append(dt, dd);
-}
-
-function addSection(parent, title) {
-  const heading = document.createElement("h3");
-  heading.textContent = title;
-  const dl = document.createElement("dl");
-  parent.append(heading, dl);
-  return dl;
 }
 
 function photoSource(url) {
@@ -588,171 +776,157 @@ function photoSource(url) {
   return new URL(String(url), window.location.href).href;
 }
 
-function fillDistance(feature) {
-  const box = document.querySelector("#distance-box");
+function updateDetailDistance(feature) {
+  const box = document.querySelector("#detail-distance");
   if (!box || !map) return;
-  box.replaceChildren();
   const origin = currentOrigin();
-  const meters = straightLineMeters(origin.latlng, pointOf(feature));
-  const heading = document.createElement("h3");
-  heading.textContent = origin.kind === "user" ? "現在地からの距離" : "地図の中心からの距離";
-  const distance = document.createElement("p");
-  distance.className = "distance-value";
-  distance.textContent = `直線距離 ${formatDistance(meters)}（道のりではありません）`;
-  const walk = document.createElement("p");
-  walk.textContent = `推定徒歩時間 ${formatWalk(meters)}`;
-  const hint = document.createElement("p");
-  hint.className = "hint";
-  hint.textContent = origin.kind === "user"
-    ? "出発点は現在地です。推定徒歩時間は分速80mで換算した目安で、坂道・信号・迂回は含みません。"
-    : "現在地は未取得です。出発点は地図の中心です。推定徒歩時間は分速80mで換算した目安で、坂道・信号・迂回は含みません。";
-  const link = document.createElement("a");
-  link.className = "btn";
-  link.href = mapsDirectionUrl(origin.latlng, pointOf(feature));
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = "Googleマップで徒歩経路を開く";
-  const caution = document.createElement("p");
-  caution.className = "notice notice-road";
-  caution.textContent = "別タブで開きます。災害時の通行安全性は保証されません。";
-  box.append(heading, distance, walk, hint, link, caution);
+  const meters = state.routeMeta?.meters ?? straightLineMeters(origin.latlng, pointOf(feature));
+  const kind = state.routeMeta?.kind === "road" ? "道路沿い" : "直線距離";
+  const from = origin.kind === "user" ? "現在地" : "地図の中心";
+  box.innerHTML = "";
+  const line = document.createElement("p");
+  line.className = "detail-distance";
+  line.innerHTML = `${from}から <strong>約${escapeHtml(formatDistance(meters))}</strong> · 徒歩${escapeHtml(formatWalk(meters))} <span class="hint">（${kind}の目安）</span>`;
+  box.append(line);
 }
 
 function renderDetail(feature) {
-  const root = document.querySelector("#detail-sheet");
-  const sheet = document.createElement("div");
-  sheet.className = "sheet-scroll";
+  const root = document.querySelector("#detail-inner");
   const props = feature.properties;
   const cat = CATEGORY_BY_ID[Number(props.category)];
   const hasPhoto = !isBlank(props.photo_url);
 
+  const wrap = document.createElement("div");
   const handle = document.createElement("div");
-  handle.className = "handle";
+  handle.className = "detail-handle";
   handle.setAttribute("aria-hidden", "true");
 
-  const kicker = document.createElement("p");
-  kicker.className = "kicker";
-  kicker.insertAdjacentHTML("beforeend", svgFor(cat));
-  const kickerText = document.createElement("span");
-  kickerText.textContent = cat.label;
-  kicker.append(kickerText);
+  const top = document.createElement("div");
+  top.className = "detail-top";
 
-  const title = document.createElement("h2");
-  title.id = "detail-title";
-  title.tabIndex = -1;
-  title.textContent = props.name;
-
-  const figure = document.createElement("figure");
+  const photoWrap = document.createElement("div");
+  photoWrap.className = "detail-photo-wrap";
   const image = document.createElement("img");
-  image.className = "photo";
+  image.className = "detail-photo";
   image.src = photoSource(props.photo_url);
-  image.alt = hasPhoto
-    ? `${props.name}の写真`
-    : "写真は未確認のため、代わりの画像を表示しています";
-  const caption = document.createElement("figcaption");
-  caption.append("写真: ");
-  if (hasPhoto) caption.append("登録あり");
-  else caption.append(unknownBadge());
+  image.alt = hasPhoto ? `${props.name}の写真` : "写真は未確認のため、代わりの画像を表示しています";
   image.addEventListener("error", () => {
     if (image.dataset.fallback === "1") return;
     image.dataset.fallback = "1";
     image.src = PLACEHOLDER;
-    image.alt = "写真は未確認のため、代わりの画像を表示しています";
-    caption.replaceChildren("写真: ", unknownBadge());
   });
-  figure.append(image, caption);
+  photoWrap.append(image);
 
-  const equipment = addSection(sheet, "設備");
-  addRow(equipment, "屋根", props.has_roof);
-  const conditions = addSection(sheet, "利用条件");
-  addRow(conditions, "料金", props.fee_type);
-  addRow(conditions, "利用可能時間", props.available_hours);
+  const info = document.createElement("div");
+  const title = document.createElement("h2");
+  title.className = "detail-name";
+  title.id = "detail-title";
+  title.tabIndex = -1;
+  title.textContent = props.name;
 
-  sheet.prepend(figure);
-  sheet.prepend(title);
-  sheet.prepend(kicker);
-  sheet.prepend(handle);
+  const meta = document.createElement("div");
+  meta.className = "detail-meta";
+  const catPill = document.createElement("span");
+  catPill.className = "pill pill-cat";
+  catPill.style.background = cat.color;
+  catPill.textContent = cat.short;
+  meta.append(catPill);
 
+  const tags = document.createElement("div");
+  tags.className = "detail-tags";
+  if (props.has_roof === "あり") {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = "屋根あり";
+    tags.append(tag);
+  }
+  if (props.fee_type === "無料") {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = "無料";
+    tags.append(tag);
+  }
+  if (!isBlank(props.disaster_status)) {
+    const tag = document.createElement("span");
+    tag.className = "tag tag-ok";
+    tag.textContent = props.disaster_status;
+    tags.append(tag);
+  }
+
+  const distance = document.createElement("div");
+  distance.id = "detail-distance";
+
+  info.append(title, meta, tags, distance);
+  top.append(photoWrap, info);
+
+  const actions = document.createElement("div");
+  actions.className = "detail-actions";
+  const routeBtn = document.createElement("button");
+  routeBtn.type = "button";
+  routeBtn.className = "btn-route";
+  routeBtn.textContent = "ルートを見る";
+  routeBtn.addEventListener("click", () => showRouteTo(feature));
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "btn-close-detail";
+  closeBtn.textContent = "閉じる";
+  closeBtn.addEventListener("click", closeDetail);
+  actions.append(routeBtn, closeBtn);
+
+  const extra = document.createElement("div");
+  extra.className = "detail-extra";
+  const dl = document.createElement("dl");
+  const rows = [
+    ["利用可能時間", props.available_hours],
+    ["屋根", props.has_roof],
+    ["料金", props.fee_type],
+    ["災害時の目安", props.disaster_status],
+    ["備考", props.notes],
+    ["現地確認日", props.surveyed_date],
+    ["データ更新日", props.updated_date],
+    ["情報の出どころ", props.data_source]
+  ];
   if (cat.id === 5) {
-    const designation = addSection(sheet, "指定の区分");
-    addRow(designation, "区分", props.evacuation_type);
-    const note = document.createElement("p");
-    note.className = "notice notice-evac";
-    note.textContent = "ここに出ているのは、指定避難場所（平時の指定）の情報です。開設中の避難所（災害時の運用状況）とは別です。いま開設されているかどうかは、この地図では分かりません。金沢市など行政の最新情報を確認してください。";
-    sheet.append(note);
+    rows.splice(3, 0, ["指定の区分", props.evacuation_type]);
   }
-
-  const notesHeading = document.createElement("h3");
-  notesHeading.textContent = "備考";
-  const notes = document.createElement("p");
-  if (isBlank(props.notes)) notes.append(unknownBadge());
-  else notes.textContent = props.notes;
-  sheet.append(notesHeading, notes);
-
-  const surveyed = document.createElement("section");
-  surveyed.className = "date-card survey";
-  const surveyedHeading = document.createElement("h3");
-  surveyedHeading.textContent = "現地確認日";
-  const surveyedHint = document.createElement("p");
-  surveyedHint.className = "hint";
-  surveyedHint.textContent = "現地で調べた日です。データ更新日とは別の項目です。";
-  const surveyedValue = document.createElement("p");
-  surveyedValue.className = "date-value";
-  if (isBlank(props.surveyed_date)) surveyedValue.append(unknownBadge());
-  else {
-    const time = document.createElement("time");
-    time.dateTime = String(props.surveyed_date);
-    time.textContent = String(props.surveyed_date);
-    surveyedValue.append(time);
+  for (const [label, value] of rows) {
+    const dt = document.createElement("dt");
+    dt.textContent = label;
+    const dd = document.createElement("dd");
+    appendValue(dd, value);
+    dl.append(dt, dd);
   }
-  surveyed.append(surveyedHeading, surveyedHint, surveyedValue);
-
-  const updated = document.createElement("section");
-  updated.className = "date-card updated";
-  const updatedHeading = document.createElement("h3");
-  updatedHeading.textContent = "データ更新日";
-  const updatedHint = document.createElement("p");
-  updatedHint.className = "hint";
-  updatedHint.textContent = "この記録を更新した日です。現地確認日とは別の項目です。";
-  const updatedValue = document.createElement("p");
-  updatedValue.className = "date-value";
-  if (isBlank(props.updated_date)) updatedValue.append(unknownBadge());
-  else {
-    const time = document.createElement("time");
-    time.dateTime = String(props.updated_date);
-    time.textContent = String(props.updated_date);
-    updatedValue.append(time);
-  }
-  updated.append(updatedHeading, updatedHint, updatedValue);
-  sheet.append(surveyed, updated);
-
-  const source = document.createElement("p");
-  source.className = "source-line";
-  source.append("情報の出どころ: ");
-  appendValue(source, props.data_source);
-  sheet.append(source);
+  extra.append(dl);
 
   if (cat.id === 3) {
     const note = document.createElement("p");
-    note.className = "notice notice-disaster";
-    note.textContent = "災害対応型であっても、災害時の稼働を保証するものではありません。停電、断水、在庫切れなどで使えないことがあります。";
-    sheet.append(note);
+    note.className = "notice";
+    note.textContent = "災害対応型であっても、災害時の稼働を保証するものではありません。停電・断水・在庫切れなどで使えないことがあります。";
+    extra.append(note);
+  }
+  if (cat.id === 5) {
+    const note = document.createElement("p");
+    note.className = "notice notice-evac";
+    note.textContent = "指定避難場所（平時の指定）の情報です。いま開設中の避難所とは別です。行政の最新情報を確認してください。";
+    extra.append(note);
   }
 
-  const distanceBox = document.createElement("div");
-  distanceBox.id = "distance-box";
-  sheet.append(distanceBox);
+  const gmaps = document.createElement("a");
+  gmaps.className = "btn";
+  gmaps.style.marginTop = "10px";
+  const origin = currentOrigin();
+  gmaps.href = mapsDirectionUrl(origin.latlng, pointOf(feature));
+  gmaps.target = "_blank";
+  gmaps.rel = "noopener noreferrer";
+  gmaps.textContent = "Googleマップで徒歩経路を開く";
+  extra.append(gmaps);
 
-  const close = document.createElement("button");
-  close.type = "button";
-  close.className = "btn-close";
-  close.textContent = "閉じる";
-  close.addEventListener("click", () => detailDialog.close());
-  root.replaceChildren(sheet, close);
-  fillDistance(feature);
+  wrap.append(handle, top, actions, extra);
+  root.replaceChildren(wrap);
+  updateDetailDistance(feature);
 }
 
-function openDetail(feature) {
+function openDetail(feature, options = {}) {
   state.selectedId = feature.properties.id;
   state.selectedFeature = feature;
   refreshSelection();
@@ -761,16 +935,26 @@ function openDetail(feature) {
     animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   });
   renderDetail(feature);
+  detailPanel.hidden = false;
+  syncLayout();
   if (listDialog.open) listDialog.close();
-  if (!detailDialog.open) detailDialog.showModal();
+  if (window.matchMedia("(max-width: 859px)").matches) setMenuOpen(false);
   document.querySelector("#detail-title")?.focus();
+  if (options.withRoute) showRouteTo(feature);
+}
+
+function closeDetail() {
+  detailPanel.hidden = true;
+  state.selectedId = null;
+  state.selectedFeature = null;
+  clearRoute();
+  refreshSelection();
+  syncLayout();
 }
 
 function renderList() {
   const root = document.querySelector("#list-sheet");
   const sheet = document.createElement("div");
-  sheet.className = "sheet-scroll";
-  const activeId = document.activeElement?.dataset?.facilityId;
   const origin = currentOrigin();
   const rows = visibleFeatures()
     .map((feature) => ({
@@ -787,17 +971,15 @@ function renderList() {
   title.tabIndex = -1;
   title.textContent = "近い施設";
   const note = document.createElement("p");
-  note.className = "list-note";
-  note.textContent = "並び順は直線距離です。道のりではありません。";
-  const basis = document.createElement("p");
-  basis.textContent = origin.kind === "user"
-    ? "いまの基準は現在地です。絞り込み中の施設だけを近い順に並べています。"
-    : "現在地は未取得です。いまの基準は地図の中心です。絞り込み中の施設だけを近い順に並べています。";
-  sheet.append(handle, title, note, basis);
+  note.className = "hint";
+  note.textContent = origin.kind === "user"
+    ? "現在地からの直線距離で並べています。道のりではありません。"
+    : "現在地未取得のため、地図の中心からの直線距離で並べています。";
+  sheet.append(handle, title, note);
 
   if (rows.length === 0) {
     const empty = document.createElement("p");
-    empty.textContent = "条件に合う施設はありません。「すべて表示」で種別と利用条件を戻せます。";
+    empty.textContent = "条件に合う施設はありません。「すべて」で種別と条件を戻せます。";
     sheet.append(empty);
   } else {
     const list = document.createElement("ul");
@@ -807,7 +989,6 @@ function renderList() {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "list-item";
-      button.dataset.facilityId = row.feature.properties.id;
       const icon = document.createElement("span");
       icon.className = "list-icon";
       const cat = CATEGORY_BY_ID[Number(row.feature.properties.category)];
@@ -818,7 +999,7 @@ function renderList() {
       name.textContent = row.feature.properties.name;
       const meta = document.createElement("span");
       meta.className = "list-meta";
-      meta.textContent = `${cat.label} / 直線距離 ${formatDistance(row.meters)} / 推定徒歩 ${formatWalk(row.meters)}`;
+      meta.textContent = `${cat.short} / ${formatDistance(row.meters)} / 徒歩${formatWalk(row.meters)}`;
       text.append(name, meta);
       button.append(icon, text);
       button.addEventListener("click", () => openDetail(row.feature));
@@ -827,17 +1008,7 @@ function renderList() {
     }
     sheet.append(list);
   }
-
-  const close = document.createElement("button");
-  close.type = "button";
-  close.className = "btn-close";
-  close.textContent = "閉じる";
-  close.addEventListener("click", () => listDialog.close());
-  root.replaceChildren(sheet, close);
-
-  if (activeId) {
-    sheet.querySelector(`[data-facility-id="${CSS.escape(activeId)}"]`)?.focus();
-  }
+  root.replaceChildren(sheet);
 }
 
 function openList() {
@@ -846,9 +1017,30 @@ function openList() {
   document.querySelector("#list-title")?.focus();
 }
 
-function refreshOpenPanels() {
-  if (state.selectedFeature && detailDialog.open) fillDistance(state.selectedFeature);
-  if (listDialog.open) renderList();
+function syncSettingsUi() {
+  const textBtn = document.querySelector("#text-size");
+  const large = document.documentElement.dataset.textSize === "large";
+  textBtn.setAttribute("aria-pressed", large ? "true" : "false");
+  textBtn.textContent = large ? "大" : "標準";
+
+  const liteBtn = document.querySelector("#lite-mode");
+  liteBtn.setAttribute("aria-pressed", state.liteMode ? "true" : "false");
+  liteBtn.textContent = state.liteMode ? "オン" : "オフ";
+  document.body.classList.toggle("lite-mode", state.liteMode);
+
+  const powerBtn = document.querySelector("#power-mode");
+  powerBtn.setAttribute("aria-pressed", state.powerMode ? "true" : "false");
+  powerBtn.textContent = state.powerMode ? "オン" : "オフ";
+
+  const disasterBtn = document.querySelector("#disaster-mode");
+  disasterBtn.setAttribute("aria-pressed", state.disasterMode ? "true" : "false");
+  disasterBtn.textContent = state.disasterMode ? "オン" : "オフ";
+}
+
+function applySearch(value) {
+  state.query = value;
+  document.querySelector("#clear-search").hidden = !value.trim();
+  syncMarkers();
 }
 
 function bindBackdrop(dialog) {
@@ -858,38 +1050,87 @@ function bindBackdrop(dialog) {
 }
 
 function bindStaticUi() {
-  document.querySelector("#text-size").addEventListener("click", () => {
-    const next = document.documentElement.dataset.textSize === "large" ? "normal" : "large";
-    applyTextSize(next);
+  document.querySelector("#toggle-menu").addEventListener("click", () => {
+    setMenuOpen(!state.menuOpen);
   });
+  document.querySelector("#close-menu").addEventListener("click", () => setMenuOpen(false));
+  menuBackdrop.addEventListener("click", () => setMenuOpen(false));
+
+  document.querySelector("#search-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    applySearch(document.querySelector("#search-input").value);
+    const hits = visibleFeatures();
+    if (hits.length === 1) openDetail(hits[0]);
+    else if (hits.length > 1) openList();
+    else notify("該当する施設が見つかりませんでした。");
+  });
+  document.querySelector("#search-input").addEventListener("input", (event) => {
+    applySearch(event.target.value);
+  });
+  document.querySelector("#clear-search").addEventListener("click", () => {
+    document.querySelector("#search-input").value = "";
+    applySearch("");
+  });
+
+  document.querySelector("#locate").addEventListener("click", () => requestLocation(true));
+  document.querySelector("#locate-float").addEventListener("click", () => requestLocation(true));
+  document.querySelector("#open-list").addEventListener("click", () => {
+    if (!map) return notify("地図の準備ができてから表示できます。");
+    openList();
+  });
+  document.querySelector("#show-all").addEventListener("click", showAll);
+  document.querySelector("#show-route-mode").addEventListener("click", () => {
+    if (state.selectedFeature) {
+      showRouteTo(state.selectedFeature);
+      return;
+    }
+    notify("先に施設を選ぶか、「近い順」から目的地を選んでください。");
+    openList();
+  });
+
   document.querySelector("#open-safety").addEventListener("click", () => {
     if (!safetyDialog.open) safetyDialog.showModal();
   });
-  document.querySelector("#close-safety").addEventListener("click", () => {
-    safetyDialog.close();
+  document.querySelector("#close-safety").addEventListener("click", () => safetyDialog.close());
+  document.querySelector("#open-settings").addEventListener("click", () => {
+    syncSettingsUi();
+    if (!settingsDialog.open) settingsDialog.showModal();
   });
-  document.querySelector("#show-all").addEventListener("click", showAll);
-  document.querySelector("#open-list").addEventListener("click", () => {
-    if (!map) {
-      notify("地図の準備ができてから、近い順を表示できます。");
-      return;
-    }
-    openList();
+  document.querySelector("#close-settings").addEventListener("click", () => settingsDialog.close());
+  document.querySelector("#close-list").addEventListener("click", () => listDialog.close());
+
+  document.querySelector("#text-size").addEventListener("click", () => {
+    const next = document.documentElement.dataset.textSize === "large" ? "normal" : "large";
+    document.documentElement.dataset.textSize = next;
+    syncSettingsUi();
+    syncLayout();
+    savePrefs();
   });
-  document.querySelector("#locate").addEventListener("click", () => {
-    if (!map) {
-      notify("地図の準備ができていません。ページを再読み込みしてください。");
-      return;
-    }
-    requestLocation(true);
+  document.querySelector("#lite-mode").addEventListener("click", () => {
+    state.liteMode = !state.liteMode;
+    syncSettingsUi();
+    if (state.selectedFeature) renderDetail(state.selectedFeature);
+    savePrefs();
   });
-  detailDialog.addEventListener("close", () => {
-    state.selectedId = null;
-    state.selectedFeature = null;
-    refreshSelection();
+  document.querySelector("#power-mode").addEventListener("click", () => {
+    state.powerMode = !state.powerMode;
+    syncSettingsUi();
+    setupWatch();
+    savePrefs();
+    notify(state.powerMode
+      ? "省電力モードです。位置取得の頻度と精度を抑えます。"
+      : "省電力モードを解除しました。");
   });
-  bindBackdrop(detailDialog);
+  document.querySelector("#disaster-mode").addEventListener("click", () => {
+    applyDisasterMode(!state.disasterMode);
+    syncSettingsUi();
+    notify(state.disasterMode
+      ? "災害時モード：水飲み場・災害対応型自販機・指定避難場所を優先表示します。"
+      : "災害時モードを解除しました。");
+  });
+
   bindBackdrop(listDialog);
+  bindBackdrop(settingsDialog);
   bindBackdrop(safetyDialog);
 }
 
@@ -913,16 +1154,30 @@ async function loadAndRender() {
   }
   createMarkers();
   setupConditionFilters();
-  syncMarkers();
+  if (state.disasterMode) applyDisasterMode(true);
+  else syncMarkers();
   requestAnimationFrame(() => fitInitial());
 }
 
 async function init() {
-  applyTextSize(storedTextSize());
+  loadPrefs();
+  syncSettingsUi();
   bindStaticUi();
-  renderLegend();
   renderCategoryButtons();
   observeLayout();
+  const narrow = window.matchMedia("(max-width: 859px)").matches;
+  setMenuOpen(!narrow);
+  if (narrow) {
+    const tipKey = "kanazawa-webgis-mobile-tip";
+    try {
+      if (!sessionStorage.getItem(tipKey)) {
+        sessionStorage.setItem(tipKey, "1");
+        notify("スマホでは「スマホ版」が片手操作しやすいです。左メニュー下部から開けます。");
+      }
+    } catch (error) {
+      /* ignore */
+    }
+  }
   if (typeof L === "undefined") {
     notify("地図ライブラリを読み込めませんでした。通信環境を確認して、再読み込みしてください。");
     return;
@@ -930,6 +1185,7 @@ async function init() {
   createMap();
   syncLayout();
   requestLocation(false);
+  setupWatch();
   await loadAndRender();
 }
 
