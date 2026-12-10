@@ -47,10 +47,31 @@
 
   <div id="map" role="region" aria-label="金沢城周辺の施設地図"></div>
 
+  <div id="boot-banner" class="boot-banner" hidden role="alert"></div>
+
   <div class="map-overlays" aria-live="polite">
-    <p id="result-count" class="result-pill">読み込み中…</p>
-    <button type="button" id="locate-float" class="float-btn" title="現在地へ" aria-label="現在地へ">◎</button>
+    <div class="overlay-left">
+      <button type="button" id="toggle-chrome" class="chrome-toggle" aria-expanded="true" aria-controls="app-header dock">メニューをしまう</button>
+      <p id="result-count" class="result-pill">読み込み中…</p>
+    </div>
+    <div class="overlay-right">
+      <button type="button" id="locate-float" class="float-btn" title="現在地へ" aria-label="現在地へ">◎</button>
+    </div>
   </div>
+
+  <section id="route-bar" class="route-bar" hidden>
+    <div class="route-bar-head">
+      <p id="route-status" class="route-status">地図をタップしてスタート地点を決めてください。</p>
+      <button type="button" id="route-close" class="route-close-btn" aria-label="ルートを終了">×</button>
+    </div>
+    <div class="route-actions">
+      <button type="button" id="route-edit-start">①スタート</button>
+      <button type="button" id="route-edit-goal">②ゴール</button>
+      <button type="button" id="route-here">現在地を使う</button>
+      <a id="route-gmaps" href="https://www.google.com/maps/dir/" target="_blank" rel="noopener noreferrer" hidden>Googleマップ</a>
+      <button type="button" id="route-reset">やり直す</button>
+    </div>
+  </section>
 
   <section id="detail-panel" class="detail-panel" hidden aria-live="polite">
     <div class="detail-inner" id="detail-inner"></div>
@@ -90,7 +111,7 @@
         <h3 class="side-sub">条件で絞り込み</h3>
         <div id="condition-filters" class="chip-row" role="group" aria-label="利用条件"></div>
         <button type="button" id="open-safety" class="linkish">行政の防災情報を開く</button>
-        <a class="linkish" href="../">PC版を開く</a>
+        <a class="linkish" href="../?desktop=1">PC版を開く</a>
         <a class="linkish" href="../sample-resilience/">オフライン検証試料</a>
       </div>
       <button type="button" id="close-filters" class="btn-close">閉じる</button>
@@ -136,6 +157,32 @@
   </dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    (function () {
+      var count = document.getElementById("result-count");
+      var banner = document.getElementById("boot-banner");
+      function showBoot(message) {
+        if (count) count.textContent = "読み込みに失敗しました";
+        if (!banner) return;
+        banner.hidden = false;
+        banner.textContent = message;
+      }
+      if (location.protocol === "file:") {
+        showBoot("HTMLファイルを直接開いているため、施設データを読み込めません。VS CodeのLive Serverや python -m http.server などで、http:// から /mobile/ を開いてください。");
+        return;
+      }
+      window.setTimeout(function () {
+        if (!count) return;
+        if (count.textContent.indexOf("読み込み中") === -1) return;
+        showBoot("施設データの読み込みが完了しませんでした。通信環境を確認し、ページを再読み込みしてください。ローカルでは http:// 経由で開いているかも確認してください。");
+      }, 10000);
+      window.addEventListener("error", function (event) {
+        if (event.target && event.target.tagName === "SCRIPT") {
+          showBoot("地図アプリの読み込みに失敗しました。通信環境を確認して、再読み込みしてください。");
+        }
+      }, true);
+    })();
+  </script>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>

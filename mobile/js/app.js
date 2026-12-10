@@ -2,8 +2,8 @@ const FALLBACK = { lat: 36.5658, lng: 136.6596 };
 const NEAR_METERS = 3000;
 const WALK_METERS_PER_MINUTE = 80;
 const STORAGE_KEY = "kanazawa-webgis-mobile-prefs-v1";
-const PLACEHOLDER = new URL("../../assets/placeholder.svg", import.meta.url).href;
-const DATA_URL = new URL("../../data/facilities.geojson", import.meta.url);
+const PLACEHOLDER = new URL("../assets/placeholder.svg", document.baseURI).href;
+const DATA_URL = new URL("../data/facilities.geojson", document.baseURI);
 const OSRM_URL = "https://router.project-osrm.org/route/v1/foot";
 
 const CATEGORIES = [
@@ -74,7 +74,15 @@ const state = {
   watchId: null,
   liteMode: true,
   powerMode: false,
-  disasterMode: false
+  disasterMode: false,
+  chromeOpen: true,
+  detailExpanded: false,
+  routePicking: false,
+  routeTarget: null,
+  routeStart: null,
+  routeGoal: null,
+  pendingRouteHere: false,
+  endpointLayer: null
 };
 
 let map = null;
@@ -90,6 +98,7 @@ const safetyDialog = document.querySelector("#safety-dialog");
 const filterDialog = document.querySelector("#filter-dialog");
 const detailPanel = document.querySelector("#detail-panel");
 const dock = document.querySelector("#dock");
+const routeBar = document.querySelector("#route-bar");
 
 function isBlank(value) {
   return value === null || value === undefined || String(value).trim() === "";
@@ -244,19 +253,34 @@ function svgFor(cat) {
 function observeLayout() {
   const header = document.querySelector("#app-header");
   const apply = () => {
-    document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
-    document.documentElement.style.setProperty("--dock-h", `${dock.offsetHeight}px`);
+    const chromeHidden = document.body.classList.contains("chrome-hidden");
+    const headerH = chromeHidden ? 0 : header.offsetHeight;
+    const dockH = chromeHidden ? 0 : dock.offsetHeight;
+    document.documentElement.style.setProperty("--header-h", `${headerH}px`);
+    document.documentElement.style.setProperty("--dock-h", `${dockH}px`);
     const detailH = detailPanel.hidden ? 0 : detailPanel.offsetHeight;
     document.documentElement.style.setProperty("--detail-h", `${detailH}px`);
+    const routeH = routeBar.hidden ? 0 : routeBar.offsetHeight + 8;
+    document.documentElement.style.setProperty("--route-h", `${routeH}px`);
     if (map) map.invalidateSize({ animate: false });
   };
   const observer = new ResizeObserver(apply);
   observer.observe(header);
   observer.observe(detailPanel);
   observer.observe(dock);
+  observer.observe(routeBar);
   window.addEventListener("resize", apply);
   syncLayout = apply;
   apply();
+}
+
+function setChromeOpen(open) {
+  state.chromeOpen = open;
+  document.body.classList.toggle("chrome-hidden", !open);
+  const button = document.querySelector("#toggle-chrome");
+  button.setAttribute("aria-expanded", open ? "true" : "false");
+  button.textContent = open ? "メニューをしまう" : "メニューを出す";
+  syncLayout();
 }
 
 function moveTo(latlng, zoom) {
@@ -285,9 +309,72 @@ function createMap() {
   facilityLayer = L.layerGroup().addTo(map);
   userLayer = L.layerGroup().addTo(map);
   state.routeLayer = L.layerGroup().addTo(map);
+  state.endpointLayer = L.layerGroup().addTo(map);
   map.on("dragstart", () => {
     state.userInteracted = true;
   });
+  let pressTimer = 0;
+  let pressLatLng = null;
+  let longPressUsed = false;
+  const clearPress = () => {
+    window.clearTimeout(pressTimer);
+    pressTimer = 0;
+    pressLatLng = null;
+  };
+  const placeFromMap = (latlng, viaLongPress = false) => {
+    if (!state.routePicking) {
+      state.routeTarget = state.routeStart ? "goal" : "start";
+      setChromeOpen(false);
+      openRouteBar();
+    }
+    if (!state.routeTarget && !(state.routeStart && state.routeGoal)) {
+      state.routeTarget = state.routeStart ? "goal" : "start";
+    }
+    if (!state.routeTarget) return;
+    const label = state.routeTarget === "goal"
+      ? (viaLongPress ? "長押ししたゴール" : "指定したゴール")
+      : (viaLongPress ? "長押ししたスタート" : "指定したスタート");
+    setRouteEndpoint(latlng, label);
+  };
+  map.on("click", (event) => {
+    if (longPressUsed) {
+      longPressUsed = false;
+      return;
+    }
+    if (!state.routeTarget) return;
+    placeFromMap(event.latlng, false);
+  });
+  map.on("contextmenu", (event) => {
+    L.DomEvent.preventDefault(event.originalEvent);
+    placeFromMap(event.latlng, true);
+  });
+  const container = map.getContainer();
+  const eventPoint = (event) => {
+    const source = event.touches && event.touches[0] ? event.touches[0] : event;
+    return map.mouseEventToLatLng(source);
+  };
+  const onPressStart = (event) => {
+    if (event.touches && event.touches.length > 1) {
+      clearPress();
+      return;
+    }
+    pressLatLng = eventPoint(event);
+    pressTimer = window.setTimeout(() => {
+      if (!pressLatLng) return;
+      longPressUsed = true;
+      placeFromMap(pressLatLng, true);
+      clearPress();
+    }, 560);
+  };
+  const onPressMove = (event) => {
+    if (!pressLatLng || !pressTimer) return;
+    if (map.distance(pressLatLng, eventPoint(event)) > 14) clearPress();
+  };
+  L.DomEvent.on(container, "touchstart", onPressStart);
+  L.DomEvent.on(container, "touchmove", onPressMove);
+  L.DomEvent.on(container, "touchend", clearPress);
+  L.DomEvent.on(container, "touchcancel", clearPress);
+  map.on("dragstart", clearPress);
 }
 
 function drawUser() {
@@ -320,13 +407,185 @@ function drawUser() {
   }).addTo(userLayer);
 }
 
-function clearRoute() {
+function clearRouteLine() {
   if (routeAbort) {
     routeAbort.abort();
     routeAbort = null;
   }
   state.routeMeta = null;
   if (state.routeLayer) state.routeLayer.clearLayers();
+}
+
+function clearRoute() {
+  clearRouteLine();
+  state.routeStart = null;
+  state.routeGoal = null;
+  state.routeTarget = null;
+  state.routePicking = false;
+  state.pendingRouteHere = false;
+  if (state.endpointLayer) state.endpointLayer.clearLayers();
+  document.body.classList.remove("route-picking", "route-aiming");
+  routeBar.hidden = true;
+  syncLayout();
+}
+
+function pinIcon(text, kind) {
+  return L.divIcon({
+    className: `route-pin route-pin-${kind}`,
+    html: `<span>${escapeHtml(text)}</span>`,
+    iconSize: [84, 32],
+    iconAnchor: [42, 32]
+  });
+}
+
+function drawEndpoints() {
+  if (!state.endpointLayer) return;
+  state.endpointLayer.clearLayers();
+  if (state.routeStart) {
+    L.marker([state.routeStart.lat, state.routeStart.lng], {
+      icon: pinIcon("スタート", "start"),
+      keyboard: false,
+      interactive: false,
+      zIndexOffset: 800
+    }).addTo(state.endpointLayer);
+  }
+  if (state.routeGoal) {
+    L.marker([state.routeGoal.lat, state.routeGoal.lng], {
+      icon: pinIcon("ゴール", "goal"),
+      keyboard: false,
+      interactive: false,
+      zIndexOffset: 820
+    }).addTo(state.endpointLayer);
+  }
+}
+
+function pointsMatch(a, b) {
+  if (!a || !b) return false;
+  return Math.abs(a.lat - b.lat) < 1e-5 && Math.abs(a.lng - b.lng) < 1e-5;
+}
+
+function updateRouteBar() {
+  const status = document.querySelector("#route-status");
+  const aiming = state.routeTarget === "start" || state.routeTarget === "goal";
+  document.body.classList.toggle("route-picking", state.routePicking);
+  document.body.classList.toggle("route-aiming", aiming);
+  document.querySelector("#route-edit-start").classList.toggle("is-active", state.routeTarget === "start");
+  document.querySelector("#route-edit-goal").classList.toggle("is-active", state.routeTarget === "goal");
+  const gmaps = document.querySelector("#route-gmaps");
+  if (state.routeStart && state.routeGoal) {
+    gmaps.hidden = false;
+    gmaps.href = mapsDirectionUrl(state.routeStart, state.routeGoal);
+  } else {
+    gmaps.hidden = true;
+    gmaps.removeAttribute("href");
+  }
+  if (state.routeTarget === "start") {
+    status.textContent = state.routeGoal
+      ? `ゴールは「${state.routeGoal.label}」です。地図をタップしてスタート地点を決めてください。`
+      : "地図をタップしてスタート地点を決めてください。施設のアイコンも選べます。";
+  } else if (state.routeTarget === "goal") {
+    status.textContent = state.routeStart
+      ? `スタートは「${state.routeStart.label}」です。地図をタップしてゴール地点を決めてください。`
+      : "地図をタップしてゴール地点を決めてください。施設のアイコンも選べます。";
+  } else if (state.routeStart && state.routeGoal && state.routeMeta) {
+    const kind = state.routeMeta.kind === "road" ? "道路沿い" : "直線";
+    status.textContent = `${state.routeStart.label}から${state.routeGoal.label}まで 約${formatDistance(state.routeMeta.meters)}・徒歩${formatWalk(state.routeMeta.meters)}（${kind}の目安）`;
+  } else if (state.routeStart && state.routeGoal) {
+    status.textContent = `${state.routeStart.label}から${state.routeGoal.label}までのルートを計算しています。`;
+  } else {
+    status.textContent = "地図をタップしてスタート地点とゴール地点を決めてください。";
+  }
+}
+
+function openRouteBar() {
+  state.routePicking = true;
+  routeBar.hidden = false;
+  updateRouteBar();
+  syncLayout();
+}
+
+function beginRouteMode(options = {}) {
+  if (!map) {
+    notify("地図の準備ができてから指定できます。");
+    return;
+  }
+  closeDetail();
+  setChromeOpen(false);
+  if (options.asGoal && options.feature) {
+    const point = pointOf(options.feature);
+    state.routeGoal = {
+      lat: point.lat,
+      lng: point.lng,
+      label: options.feature.properties.name
+    };
+    state.routeTarget = state.routeStart ? null : "start";
+    drawEndpoints();
+    openRouteBar();
+    if (state.routeStart && state.routeGoal) showRouteBetween();
+    else notify("ゴールを設定しました。次にスタート地点を地図でタップしてください。");
+    return;
+  }
+  if (options.asStart && options.feature) {
+    const point = pointOf(options.feature);
+    state.routeStart = {
+      lat: point.lat,
+      lng: point.lng,
+      label: options.feature.properties.name
+    };
+    state.routeTarget = state.routeGoal ? null : "goal";
+    drawEndpoints();
+    openRouteBar();
+    if (state.routeStart && state.routeGoal) showRouteBetween();
+    else notify("スタートを設定しました。次にゴール地点を地図でタップしてください。");
+    return;
+  }
+  if (!state.routeStart) {
+    state.routeTarget = "start";
+  } else if (!state.routeGoal) {
+    state.routeTarget = "goal";
+  } else {
+    state.routeTarget = "start";
+  }
+  openRouteBar();
+  notify("地図をタップ、または長押しして地点をピン留めできます。施設アイコンも選べます。");
+}
+
+function setRouteEndpoint(latlng, label) {
+  const point = { lat: latlng.lat, lng: latlng.lng, label };
+  const target = state.routeTarget || (state.routeStart ? "goal" : "start");
+  if (target === "goal") state.routeGoal = point;
+  else state.routeStart = point;
+  if (state.routeStart && state.routeGoal) state.routeTarget = null;
+  else state.routeTarget = state.routeStart ? "goal" : "start";
+  if (!detailPanel.hidden) {
+    detailPanel.hidden = true;
+    document.body.classList.remove("detail-open", "detail-collapsed");
+    state.selectedId = null;
+    state.selectedFeature = null;
+    refreshSelection();
+  }
+  setChromeOpen(false);
+  drawEndpoints();
+  openRouteBar();
+  if (state.routeStart && state.routeGoal) showRouteBetween();
+  else if (state.routeTarget === "goal") notify("スタートを置きました。次にゴールを地図でタップしてください。");
+  else if (state.routeTarget === "start") notify("ゴールを置きました。次にスタートを地図でタップしてください。");
+}
+
+function useHereForRoute() {
+  if (!map) {
+    notify("地図の準備ができてから指定できます。");
+    return;
+  }
+  if (!state.routeTarget) state.routeTarget = "start";
+  if (!state.userLatLng) {
+    state.pendingRouteHere = true;
+    openRouteBar();
+    requestLocation(true);
+    notify("現在地を取得しています。取得できたら、いま指定中の地点に使います。");
+    return;
+  }
+  setRouteEndpoint(state.userLatLng, "現在地");
 }
 
 function drawRouteLine(latlngs, dashed = false) {
@@ -357,38 +616,64 @@ async function fetchWalkingRoute(from, to) {
   };
 }
 
-async function showRouteTo(feature) {
-  if (!map) return;
-  const origin = currentOrigin();
-  const dest = pointOf(feature);
-  clearRoute();
-
-  const straight = straightLineMeters(origin.latlng, dest);
-  drawRouteLine([[origin.latlng.lat, origin.latlng.lng], [dest.lat, dest.lng]], true);
+async function showRouteBetween() {
+  if (!map || !state.routeStart || !state.routeGoal) return;
+  const from = state.routeStart;
+  const to = state.routeGoal;
+  clearRouteLine();
+  const straight = straightLineMeters(from, to);
+  drawRouteLine([[from.lat, from.lng], [to.lat, to.lng]], true);
   state.routeMeta = { meters: straight, kind: "straight" };
-  updateDetailDistance(feature);
+  updateRouteBar();
+  if (state.selectedFeature && !detailPanel.hidden) updateDetailDistance(state.selectedFeature);
 
   try {
-    const route = await fetchWalkingRoute(origin.latlng, dest);
+    const route = await fetchWalkingRoute(from, to);
+    if (!state.routeStart || !state.routeGoal) return;
+    if (!pointsMatch(state.routeStart, from) || !pointsMatch(state.routeGoal, to)) return;
     drawRouteLine(route.latlngs, false);
     state.routeMeta = route;
-    updateDetailDistance(feature);
+    updateRouteBar();
+    if (state.selectedFeature && !detailPanel.hidden) updateDetailDistance(state.selectedFeature);
     const bounds = L.latLngBounds(route.latlngs);
-    const padBottom = detailPanel.hidden ? 24 : Math.max(24, detailPanel.offsetHeight * 0.55);
+    const padBottom = (routeBar.hidden ? 16 : routeBar.offsetHeight + 16)
+      + (detailPanel.hidden ? 16 : Math.max(16, detailPanel.offsetHeight * 0.35));
     map.fitBounds(bounds, {
       paddingTopLeft: [24, 24],
       paddingBottomRight: [24, padBottom],
       maxZoom: 17,
       animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     });
-    notify(origin.kind === "user"
-      ? "道路に沿った徒歩ルートを表示しました（推定値です）。"
-      : "地図の中心からの徒歩ルートを表示しました。現在地取得後はより正確になります。");
+    notify("道路に沿った徒歩ルートを表示しました。通行できることは保証しません。");
   } catch (error) {
     if (error?.name === "AbortError") return;
+    updateRouteBar();
     notify("道路ルートを取得できませんでした。直線の目安を表示しています。");
-    moveTo(dest, Math.max(map.getZoom(), 16));
   }
+}
+
+async function showRouteTo(feature) {
+  if (!map) return;
+  setChromeOpen(false);
+  detailPanel.hidden = true;
+  document.body.classList.remove("detail-open", "detail-collapsed");
+  state.selectedId = null;
+  state.selectedFeature = null;
+  refreshSelection();
+  const dest = pointOf(feature);
+  state.routeGoal = { lat: dest.lat, lng: dest.lng, label: feature.properties.name };
+  if (!state.routeStart) {
+    const origin = currentOrigin();
+    state.routeStart = {
+      lat: origin.latlng.lat,
+      lng: origin.latlng.lng,
+      label: origin.kind === "user" ? "現在地" : "地図の中心"
+    };
+  }
+  state.routeTarget = null;
+  drawEndpoints();
+  openRouteBar();
+  await showRouteBetween();
 }
 
 function fitInitial() {
@@ -426,6 +711,10 @@ function handlePosition(latlng, accuracy, explicit) {
   if (state.selectedFeature && !detailPanel.hidden) updateDetailDistance(state.selectedFeature);
   if (listDialog.open) renderList();
   if (state.nearOnly) syncMarkers();
+  if (state.pendingRouteHere && state.routePicking) {
+    state.pendingRouteHere = false;
+    setRouteEndpoint(latlng, "現在地");
+  }
 }
 
 function geoOptions(explicit) {
@@ -695,7 +984,7 @@ function prepareMarkerElement(marker, feature) {
     element.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        openDetail(feature);
+        activateFacility(feature);
       }
     });
   }
@@ -728,7 +1017,10 @@ function createMarkers() {
       keyboard: false,
       riseOnHover: true
     });
-    marker.on("click", () => openDetail(feature));
+    marker.on("click", (event) => {
+      L.DomEvent.stopPropagation(event);
+      activateFacility(feature);
+    });
     marker.on("add", () => prepareMarkerElement(marker, feature));
     marker.bindTooltip(escapeHtml(feature.properties.name), {
       direction: "top",
@@ -765,15 +1057,26 @@ function photoSource(url) {
 function updateDetailDistance(feature) {
   const box = document.querySelector("#detail-distance");
   if (!box || !map) return;
+  const point = pointOf(feature);
+  const routedHere = state.routeMeta && state.routeStart && state.routeGoal && pointsMatch(state.routeGoal, point);
   const origin = currentOrigin();
-  const meters = state.routeMeta?.meters ?? straightLineMeters(origin.latlng, pointOf(feature));
-  const kind = state.routeMeta?.kind === "road" ? "道路沿い" : "直線距離";
-  const from = origin.kind === "user" ? "現在地" : "地図の中心";
+  const from = routedHere ? state.routeStart.label : (origin.kind === "user" ? "現在地" : "地図の中心");
+  const meters = routedHere ? state.routeMeta.meters : straightLineMeters(origin.latlng, point);
+  const kind = routedHere && state.routeMeta.kind === "road" ? "道路沿い" : "直線距離";
   box.innerHTML = "";
   const line = document.createElement("p");
   line.className = "detail-distance";
-  line.innerHTML = `${from}から <strong>約${escapeHtml(formatDistance(meters))}</strong> · 徒歩${escapeHtml(formatWalk(meters))} <span class="hint">（${kind}の目安）</span>`;
+  line.innerHTML = `${escapeHtml(from)}から <strong>約${escapeHtml(formatDistance(meters))}</strong> · 徒歩${escapeHtml(formatWalk(meters))} <span class="hint">（${kind}の目安）</span>`;
   box.append(line);
+}
+
+function activateFacility(feature) {
+  if (state.routeTarget) {
+    const point = pointOf(feature);
+    setRouteEndpoint(point, feature.properties.name);
+    return;
+  }
+  openDetail(feature);
 }
 
 function renderDetail(feature) {
@@ -782,10 +1085,43 @@ function renderDetail(feature) {
   const cat = CATEGORY_BY_ID[Number(props.category)];
   const hasPhoto = !isBlank(props.photo_url);
 
-  const wrap = document.createElement("div");
-  const handle = document.createElement("div");
-  handle.className = "detail-handle";
-  handle.setAttribute("aria-hidden", "true");
+  const summary = document.createElement("div");
+  summary.className = "detail-summary";
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "detail-toggle";
+  toggle.setAttribute("aria-controls", "detail-extra");
+
+  const titleRow = document.createElement("div");
+  titleRow.className = "detail-title-row";
+
+  const titleMain = document.createElement("div");
+  titleMain.className = "detail-title-main";
+
+  const title = document.createElement("h2");
+  title.className = "detail-name";
+  title.id = "detail-title";
+  title.tabIndex = -1;
+  title.textContent = props.name;
+
+  const meta = document.createElement("div");
+  meta.className = "detail-meta";
+  const catPill = document.createElement("span");
+  catPill.className = "pill pill-cat";
+  catPill.style.background = cat.color;
+  catPill.textContent = cat.short;
+  meta.append(catPill);
+
+  titleMain.append(title, meta);
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "btn-close-detail";
+  closeBtn.setAttribute("aria-label", "詳細を閉じる");
+  closeBtn.textContent = "×";
+  closeBtn.addEventListener("click", closeDetail);
+  titleRow.append(titleMain, closeBtn);
 
   const top = document.createElement("div");
   top.className = "detail-top";
@@ -802,21 +1138,6 @@ function renderDetail(feature) {
     image.src = PLACEHOLDER;
   });
   photoWrap.append(image);
-
-  const info = document.createElement("div");
-  const title = document.createElement("h2");
-  title.className = "detail-name";
-  title.id = "detail-title";
-  title.tabIndex = -1;
-  title.textContent = props.name;
-
-  const meta = document.createElement("div");
-  meta.className = "detail-meta";
-  const catPill = document.createElement("span");
-  catPill.className = "pill pill-cat";
-  catPill.style.background = cat.color;
-  catPill.textContent = cat.short;
-  meta.append(catPill);
 
   const tags = document.createElement("div");
   tags.className = "detail-tags";
@@ -841,26 +1162,56 @@ function renderDetail(feature) {
 
   const distance = document.createElement("div");
   distance.id = "detail-distance";
-
-  info.append(title, meta, tags, distance);
-  top.append(photoWrap, info);
+  top.append(photoWrap, tags, distance);
 
   const actions = document.createElement("div");
   actions.className = "detail-actions";
+
+  const startBtn = document.createElement("button");
+  startBtn.type = "button";
+  startBtn.className = "btn-endpoint btn-endpoint-start";
+  startBtn.textContent = "スタートにする";
+  startBtn.addEventListener("click", () => beginRouteMode({ asStart: true, feature }));
+
+  const goalBtn = document.createElement("button");
+  goalBtn.type = "button";
+  goalBtn.className = "btn-endpoint btn-endpoint-goal";
+  goalBtn.textContent = "ゴールにする";
+  goalBtn.addEventListener("click", () => beginRouteMode({ asGoal: true, feature }));
+
   const routeBtn = document.createElement("button");
   routeBtn.type = "button";
-  routeBtn.className = "btn-route";
-  routeBtn.textContent = "ルートを見る";
-  routeBtn.addEventListener("click", () => showRouteTo(feature));
-  const closeBtn = document.createElement("button");
-  closeBtn.type = "button";
-  closeBtn.className = "btn-close-detail";
-  closeBtn.textContent = "閉じる";
-  closeBtn.addEventListener("click", closeDetail);
-  actions.append(routeBtn, closeBtn);
+  routeBtn.className = "btn-route btn-route-full";
+  routeBtn.textContent = "現在地からルート";
+  routeBtn.addEventListener("click", () => {
+    setChromeOpen(false);
+    showRouteTo(feature);
+  });
+
+  const expandBtn = document.createElement("button");
+  expandBtn.type = "button";
+  expandBtn.className = "btn-endpoint btn-route-full";
+
+  const syncDetailExpandUi = () => {
+    document.body.classList.toggle("detail-collapsed", !state.detailExpanded);
+    toggle.setAttribute("aria-expanded", state.detailExpanded ? "true" : "false");
+    toggle.setAttribute("aria-label", state.detailExpanded ? "詳細をしまう" : "詳細を見る");
+    expandBtn.textContent = state.detailExpanded ? "詳細をしまう" : "くわしく見る";
+  };
+
+  toggle.addEventListener("click", () => {
+    state.detailExpanded = !state.detailExpanded;
+    syncDetailExpandUi();
+    syncLayout();
+  });
+  expandBtn.addEventListener("click", () => toggle.click());
+
+  actions.append(startBtn, goalBtn, routeBtn, expandBtn);
+  syncDetailExpandUi();
 
   const extra = document.createElement("div");
   extra.className = "detail-extra";
+  extra.id = "detail-extra";
   const dl = document.createElement("dl");
   const rows = [
     ["利用可能時間", props.available_hours],
@@ -876,11 +1227,14 @@ function renderDetail(feature) {
     rows.splice(3, 0, ["指定の区分", props.evacuation_type]);
   }
   for (const [label, value] of rows) {
+    const row = document.createElement("div");
+    row.className = "detail-row";
     const dt = document.createElement("dt");
     dt.textContent = label;
     const dd = document.createElement("dd");
     appendValue(dd, value);
-    dl.append(dt, dd);
+    row.append(dt, dd);
+    dl.append(row);
   }
   extra.append(dl);
 
@@ -900,21 +1254,23 @@ function renderDetail(feature) {
   const gmaps = document.createElement("a");
   gmaps.className = "btn";
   gmaps.style.marginTop = "10px";
-  const origin = currentOrigin();
-  gmaps.href = mapsDirectionUrl(origin.latlng, pointOf(feature));
+  const fromPoint = state.routeStart || currentOrigin().latlng;
+  gmaps.href = mapsDirectionUrl(fromPoint, pointOf(feature));
   gmaps.target = "_blank";
   gmaps.rel = "noopener noreferrer";
   gmaps.textContent = "Googleマップで徒歩経路を開く";
   extra.append(gmaps);
 
-  wrap.append(handle, top, actions, extra);
-  root.replaceChildren(wrap);
+  summary.append(toggle, titleRow, top, actions);
+  root.replaceChildren(summary, extra);
   updateDetailDistance(feature);
 }
 
 function openDetail(feature, options = {}) {
   state.selectedId = feature.properties.id;
   state.selectedFeature = feature;
+  state.detailExpanded = false;
+  setChromeOpen(false);
   refreshSelection();
   const point = pointOf(feature);
   map.panTo([point.lat, point.lng], {
@@ -932,10 +1288,10 @@ function openDetail(feature, options = {}) {
 
 function closeDetail() {
   detailPanel.hidden = true;
-  document.body.classList.remove("detail-open");
+  document.body.classList.remove("detail-open", "detail-collapsed");
   state.selectedId = null;
   state.selectedFeature = null;
-  clearRoute();
+  if (!state.routePicking) clearRouteLine();
   refreshSelection();
   syncLayout();
 }
@@ -1038,6 +1394,10 @@ function bindBackdrop(dialog) {
 }
 
 function bindStaticUi() {
+  document.querySelector("#toggle-chrome").addEventListener("click", () => {
+    setChromeOpen(!state.chromeOpen);
+  });
+
   document.querySelector("#toggle-caution").addEventListener("click", () => {
     const panel = document.querySelector("#caution-panel");
     const open = panel.hidden;
@@ -1074,12 +1434,25 @@ function bindStaticUi() {
   document.querySelector("#close-filters").addEventListener("click", () => filterDialog.close());
   document.querySelector("#show-all").addEventListener("click", showAll);
   document.querySelector("#show-route-mode").addEventListener("click", () => {
-    if (state.selectedFeature) {
-      showRouteTo(state.selectedFeature);
-      return;
-    }
-    notify("先に施設を選ぶか、「近い順」から目的地を選んでください。");
-    openList();
+    beginRouteMode();
+  });
+  document.querySelector("#route-here").addEventListener("click", useHereForRoute);
+  document.querySelector("#route-edit-start").addEventListener("click", () => {
+    state.routeTarget = "start";
+    openRouteBar();
+  });
+  document.querySelector("#route-edit-goal").addEventListener("click", () => {
+    state.routeTarget = "goal";
+    openRouteBar();
+  });
+  document.querySelector("#route-reset").addEventListener("click", () => {
+    clearRoute();
+    state.routeTarget = "start";
+    openRouteBar();
+  });
+  document.querySelector("#route-close").addEventListener("click", () => {
+    clearRoute();
+    if (state.selectedFeature) updateDetailDistance(state.selectedFeature);
   });
 
   document.querySelector("#open-safety").addEventListener("click", () => {
@@ -1130,7 +1503,17 @@ function bindStaticUi() {
   bindBackdrop(safetyDialog);
 }
 
+function markBootOk() {
+  const banner = document.querySelector("#boot-banner");
+  if (banner) {
+    banner.hidden = true;
+    banner.textContent = "";
+  }
+}
+
 async function loadAndRender() {
+  const count = document.querySelector("#result-count");
+  if (count) count.textContent = "施設データを読み込み中…";
   try {
     state.features = await loadFacilities();
   } catch (error) {
@@ -1148,6 +1531,7 @@ async function loadAndRender() {
     notify("表示できる施設データがありません。");
     return;
   }
+  markBootOk();
   createMarkers();
   setupConditionFilters();
   if (state.disasterMode) applyDisasterMode(true);

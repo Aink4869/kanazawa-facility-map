@@ -1168,14 +1168,10 @@ async function init() {
   const narrow = window.matchMedia("(max-width: 859px)").matches;
   setMenuOpen(!narrow);
   if (narrow) {
-    const tipKey = "kanazawa-webgis-mobile-tip";
-    try {
-      if (!sessionStorage.getItem(tipKey)) {
-        sessionStorage.setItem(tipKey, "1");
-        notify("スマホでは「スマホ版」が片手操作しやすいです。左メニュー下部から開けます。");
-      }
-    } catch (error) {
-      /* ignore */
+    const params = new URLSearchParams(location.search);
+    if (params.get("desktop") !== "1") {
+      location.replace(new URL("./mobile/", location.href).href);
+      return;
     }
   }
   if (typeof L === "undefined") {
