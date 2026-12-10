@@ -242,6 +242,94 @@
         "surveyed_date": null,
         "updated_date": "2026-04-01"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6591, 36.5647]
+      },
+      "properties": {
+        "id": "aed-01",
+        "name": "金沢城公園 石川門案内所付近のAED（確認用）",
+        "category": 6,
+        "data_source": "公開資料を参考にした確認用データ",
+        "photo_url": null,
+        "available_hours": "案内所の開館時間に準ずる",
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "disaster_status": "屋内設置。開館時間外は利用できない可能性",
+        "notes": "動作確認用の架空データです。実際の設置場所・利用可否は施設・行政の最新情報を確認してください。",
+        "surveyed_date": null,
+        "updated_date": "2026-12-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6628, 36.5619]
+      },
+      "properties": {
+        "id": "aed-02",
+        "name": "兼六園周辺のAED（確認用）",
+        "category": 6,
+        "data_source": "公開資料を参考にした確認用データ",
+        "photo_url": null,
+        "available_hours": null,
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "disaster_status": "屋内設置の可能性。時間外は未確認",
+        "notes": "動作確認用の架空データです。",
+        "surveyed_date": null,
+        "updated_date": "2026-12-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6612, 36.5654]
+      },
+      "properties": {
+        "id": "ph-01",
+        "name": "金沢城公園周辺の公衆電話（確認用）",
+        "category": 7,
+        "data_source": "現地調査を想定した確認用データ",
+        "photo_url": null,
+        "available_hours": "終日",
+        "has_roof": "あり",
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "災害時優先電話として使える場合あり",
+        "notes": "動作確認用の架空データです。通話には硬貨や電話カード等が必要な場合があります。",
+        "surveyed_date": "2026-11-20",
+        "updated_date": "2026-12-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [136.6562, 36.5711]
+      },
+      "properties": {
+        "id": "ph-02",
+        "name": "近江町市場周辺の公衆電話（確認用）",
+        "category": 7,
+        "data_source": "現地調査を想定した確認用データ",
+        "photo_url": null,
+        "available_hours": "終日",
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "災害時の連絡手段として有用な場合あり",
+        "notes": "動作確認用の架空データです。",
+        "surveyed_date": null,
+        "updated_date": "2026-12-10"
+      }
     }
   ]
 }

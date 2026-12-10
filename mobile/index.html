@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="金沢城周辺の給水・トイレ・避難場所などを、スマートフォン向けに探しやすいWebGISです。">
+  <meta name="description" content="金沢城周辺の給水・トイレ・避難場所・AED・公衆電話などを、スマートフォン向けに探しやすいWebGISです。">
   <meta name="theme-color" content="#0b3d6e">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -25,7 +25,7 @@
       </button>
       <div class="brand">
         <p class="brand-title">金沢城周辺 災害時施設マップ</p>
-        <p class="brand-sub">給水・休憩・トイレ・避難場所</p>
+        <p class="brand-sub">給水・トイレ・避難場所・AED・公衆電話</p>
       </div>
       <button type="button" id="open-settings" class="icon-btn" title="表示設定" aria-haspopup="dialog">
         <span aria-hidden="true">⚙</span>
@@ -51,7 +51,7 @@
 
   <div class="map-overlays" aria-live="polite">
     <div class="overlay-left">
-      <button type="button" id="toggle-chrome" class="chrome-toggle" aria-expanded="true" aria-controls="app-header dock">メニューをしまう</button>
+      <button type="button" id="toggle-chrome" class="chrome-toggle" aria-expanded="true" aria-controls="app-header dock">地図を広く</button>
       <p id="result-count" class="result-pill">読み込み中…</p>
     </div>
     <div class="overlay-right">
@@ -59,18 +59,21 @@
     </div>
   </div>
 
-  <section id="route-bar" class="route-bar" hidden>
-    <div class="route-bar-head">
-      <p id="route-status" class="route-status">地図をタップしてスタート地点を決めてください。</p>
-      <button type="button" id="route-close" class="route-close-btn" aria-label="ルートを終了">×</button>
+  <section id="pick-banner" class="pick-banner" hidden>
+    <p id="pick-status" class="pick-status">地図をタップして地点を選んでください。</p>
+    <button type="button" id="pick-cancel" class="pick-cancel">やめる</button>
+  </section>
+
+  <section id="route-summary" class="route-summary" hidden>
+    <div class="route-summary-bar">
+      <button type="button" id="route-summary-toggle" class="route-summary-toggle" aria-expanded="false" aria-controls="route-summary-body">
+        <span class="route-summary-kicker">ルート結果</span>
+        <strong id="route-summary-metrics" class="route-summary-metrics">計算中…</strong>
+        <span id="route-summary-hint" class="route-summary-hint">ひらいて詳細</span>
+      </button>
+      <button type="button" id="route-summary-clear" class="route-summary-clear" aria-label="ルートを消す">消す</button>
     </div>
-    <div class="route-actions">
-      <button type="button" id="route-edit-start">①スタート</button>
-      <button type="button" id="route-edit-goal">②ゴール</button>
-      <button type="button" id="route-here">現在地を使う</button>
-      <a id="route-gmaps" href="https://www.google.com/maps/dir/" target="_blank" rel="noopener noreferrer" hidden>Googleマップ</a>
-      <button type="button" id="route-reset">やり直す</button>
-    </div>
+    <div id="route-summary-body" class="route-summary-body" hidden></div>
   </section>
 
   <section id="detail-panel" class="detail-panel" hidden aria-live="polite">
@@ -78,43 +81,78 @@
   </section>
 
   <nav id="dock" class="dock" aria-label="主要操作">
-    <button type="button" id="open-filters" class="dock-btn" aria-haspopup="dialog">
+    <button type="button" id="open-menu" class="dock-btn dock-main" aria-haspopup="dialog">
       <span class="dock-ico" aria-hidden="true">☰</span>
-      絞込
+      メニュー
     </button>
     <button type="button" id="open-list" class="dock-btn">
       <span class="dock-ico" aria-hidden="true">≡</span>
       近い順
     </button>
-    <button type="button" id="locate" class="dock-btn dock-main">
+    <button type="button" id="locate" class="dock-btn">
       <span class="dock-ico" aria-hidden="true">◎</span>
       現在地
-    </button>
-    <button type="button" id="show-route-mode" class="dock-btn">
-      <span class="dock-ico" aria-hidden="true">↗</span>
-      ルート
     </button>
   </nav>
 
   <div id="toast" class="toast" role="status" aria-live="assertive" aria-atomic="true"></div>
 
-  <dialog id="filter-dialog" class="sheet-dialog" aria-labelledby="filter-title">
+  <dialog id="menu-dialog" class="sheet-dialog" aria-labelledby="menu-title">
     <div class="sheet">
-      <div class="sheet-scroll">
+      <div class="sheet-scroll" id="menu-sheet">
         <div class="handle" aria-hidden="true"></div>
         <div class="sheet-head">
-          <h2 id="filter-title">表示する施設</h2>
-          <button type="button" id="show-all" class="text-btn">すべて</button>
+          <h2 id="menu-title">メニュー</h2>
+          <button type="button" id="show-all" class="text-btn">すべて表示</button>
         </div>
-        <p class="hint">複数選べます。地図を広く使うときは閉じます。</p>
-        <div id="category-filters" class="category-list" role="group" aria-label="施設の種類"></div>
-        <h3 class="side-sub">条件で絞り込み</h3>
-        <div id="condition-filters" class="chip-row" role="group" aria-label="利用条件"></div>
-        <button type="button" id="open-safety" class="linkish">行政の防災情報を開く</button>
-        <a class="linkish" href="../?desktop=1">PC版を開く</a>
-        <a class="linkish" href="../sample-resilience/">オフライン検証試料</a>
+
+        <section class="menu-section" aria-labelledby="filter-title">
+          <h3 id="filter-title" class="side-sub">表示する施設</h3>
+          <p class="hint">複数選べます。</p>
+          <div id="category-filters" class="category-list" role="group" aria-label="施設の種類"></div>
+          <h3 class="side-sub">条件で絞り込み</h3>
+          <div id="condition-filters" class="chip-row" role="group" aria-label="利用条件"></div>
+        </section>
+
+        <section class="menu-section route-menu" aria-labelledby="route-menu-title">
+          <h3 id="route-menu-title" class="side-sub">ルート（任意の地点）</h3>
+          <p class="hint">スタートとゴールを、現在地・地図のタップ・施設アイコンから選べます。</p>
+
+          <div class="route-card">
+            <div class="route-card-row">
+              <div class="route-card-copy">
+                <span class="route-card-label">スタート</span>
+                <strong id="route-start-label" class="route-card-value">未設定</strong>
+              </div>
+              <div class="route-card-actions">
+                <button type="button" id="menu-route-here" class="route-mini-btn">現在地</button>
+                <button type="button" id="menu-pick-start" class="route-mini-btn route-mini-primary">地図で選ぶ</button>
+              </div>
+            </div>
+            <div class="route-card-row">
+              <div class="route-card-copy">
+                <span class="route-card-label">ゴール</span>
+                <strong id="route-goal-label" class="route-card-value">未設定</strong>
+              </div>
+              <div class="route-card-actions">
+                <button type="button" id="menu-pick-goal" class="route-mini-btn route-mini-primary">地図で選ぶ</button>
+              </div>
+            </div>
+            <p id="route-menu-status" class="route-menu-status">まだ地点が決まっていません。</p>
+            <div class="route-card-footer">
+              <button type="button" id="menu-route-reset" class="route-mini-btn">やり直す</button>
+              <button type="button" id="menu-route-clear" class="route-mini-btn">ルートを消す</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="menu-section">
+          <button type="button" id="open-safety" class="linkish">行政の防災情報を開く</button>
+          <a class="linkish" href="../?desktop=1">PC版を開く</a>
+          <a class="linkish" href="../sample-resilience/">オフライン検証試料</a>
+        </section>
       </div>
-      <button type="button" id="close-filters" class="btn-close">閉じる</button>
+      <button type="button" id="close-menu" class="btn-close">閉じる</button>
     </div>
   </dialog>
 

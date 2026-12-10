@@ -46,11 +46,27 @@ const CATEGORIES = [
     desc: "一時的な避難・待機",
     color: "#3F1278",
     keywords: ["避難", "避難場所", "指定避難", "shelter"]
+  },
+  {
+    id: 6,
+    label: "AED",
+    short: "AED",
+    desc: "救命用の除細動器",
+    color: "#0B7A45",
+    keywords: ["AED", "aed", "除細動", "救命", "救急"]
+  },
+  {
+    id: 7,
+    label: "公衆電話",
+    short: "公衆電話",
+    desc: "災害時の連絡手段",
+    color: "#1F4E79",
+    keywords: ["公衆電話", "電話", "でんわ", "phone", "公衆"]
   }
 ];
 
 const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((cat) => [cat.id, cat]));
-const DISASTER_PRIORITY = new Set([1, 3, 5]);
+const DISASTER_PRIORITY = new Set([1, 3, 5, 6, 7]);
 
 const state = {
   categories: new Set(CATEGORIES.map((cat) => cat.id)),
@@ -162,15 +178,6 @@ function currentOrigin() {
   };
 }
 
-function mapsDirectionUrl(from, to) {
-  const url = new URL("https://www.google.com/maps/dir/");
-  url.searchParams.set("api", "1");
-  url.searchParams.set("origin", `${from.lat.toFixed(6)},${from.lng.toFixed(6)}`);
-  url.searchParams.set("destination", `${to.lat.toFixed(6)},${to.lng.toFixed(6)}`);
-  url.searchParams.set("travelmode", "walking");
-  return url.toString();
-}
-
 function notify(message) {
   const toast = document.querySelector("#toast");
   toast.textContent = message;
@@ -234,10 +241,20 @@ function svgFor(cat) {
       <rect x="4" y="4" width="40" height="40" rx="12" fill="${fill}" stroke="#ffffff" stroke-width="3"/>
       <circle cx="24" cy="16" r="4" fill="#ffffff"/>
       <path fill="#ffffff" d="M16 22h16l-2 7h-3v11h-6V29h-3z"/>`;
-  } else {
+  } else if (cat.id === 5) {
     body = `
       <path fill="${fill}" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" d="M24 5 42 21h-5v22H11V21H6Z"/>
       <rect x="20" y="30" width="8" height="13" fill="#ffffff"/>`;
+  } else if (cat.id === 6) {
+    body = `
+      <circle cx="24" cy="24" r="21" fill="${fill}" stroke="#ffffff" stroke-width="3"/>
+      <path fill="#ffffff" d="M24 12c-5.2 5.4-8.5 9.2-8.5 13.2a8.5 8.5 0 0 0 17 0C32.5 21.2 29.2 17.4 24 12z"/>
+      <path d="M22 22h4l-3 5h3l-5 8 2-7h-3z" fill="${fill}"/>`;
+  } else {
+    body = `
+      <rect x="8" y="4" width="32" height="40" rx="6" fill="${fill}" stroke="#ffffff" stroke-width="3"/>
+      <circle cx="24" cy="20" r="7" fill="none" stroke="#ffffff" stroke-width="3"/>
+      <rect x="20" y="30" width="8" height="8" rx="2" fill="#ffffff"/>`;
   }
   return `<svg ${common}>${body}</svg>`;
 }
@@ -910,16 +927,18 @@ function renderDetail(feature) {
     note.textContent = "指定避難場所（平時の指定）の情報です。いま開設中の避難所とは別です。行政の最新情報を確認してください。";
     extra.append(note);
   }
-
-  const gmaps = document.createElement("a");
-  gmaps.className = "btn";
-  gmaps.style.marginTop = "10px";
-  const origin = currentOrigin();
-  gmaps.href = mapsDirectionUrl(origin.latlng, pointOf(feature));
-  gmaps.target = "_blank";
-  gmaps.rel = "noopener noreferrer";
-  gmaps.textContent = "Googleマップで徒歩経路を開く";
-  extra.append(gmaps);
+  if (cat.id === 6) {
+    const note = document.createElement("p");
+    note.className = "notice";
+    note.textContent = "AEDの設置・利用可否は時間帯や建物の開閉で変わります。119番通報と合わせて、現場の表示を確認してください。";
+    extra.append(note);
+  }
+  if (cat.id === 7) {
+    const note = document.createElement("p");
+    note.className = "notice";
+    note.textContent = "公衆電話は通話料が必要な場合があります。災害時は優先電話として使えることがありますが、必ず使えるとは限りません。";
+    extra.append(note);
+  }
 
   wrap.append(handle, top, actions, extra);
   root.replaceChildren(wrap);
@@ -1125,7 +1144,7 @@ function bindStaticUi() {
     applyDisasterMode(!state.disasterMode);
     syncSettingsUi();
     notify(state.disasterMode
-      ? "災害時モード：水飲み場・災害対応型自販機・指定避難場所を優先表示します。"
+      ? "災害時モード：給水・災害対応型自販機・避難場所・AED・公衆電話を優先表示します。"
       : "災害時モードを解除しました。");
   });
 
