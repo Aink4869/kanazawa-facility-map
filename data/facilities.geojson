@@ -3,13 +3,7 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6588,
-          36.5649
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6588, 36.5649] },
       "properties": {
         "id": "wf-01",
         "name": "金沢城公園 石川門前の水飲み場（確認用）",
@@ -28,13 +22,7 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6631,
-          36.5617
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6631, 36.5617] },
       "properties": {
         "id": "wf-02",
         "name": "兼六園 桂坂近くの水飲み場（確認用）",
@@ -46,70 +34,14 @@
         "fee_type": "無料",
         "evacuation_type": null,
         "disaster_status": "断水時は利用不可の可能性",
-        "notes": "",
+        "notes": null,
         "surveyed_date": null,
         "updated_date": "2026-09-01"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6567,
-          36.5714
-        ]
-      },
-      "properties": {
-        "id": "vm-01",
-        "name": "近江町市場 正面の自動販売機（確認用）",
-        "category": 2,
-        "data_source": "現地調査",
-        "photo_url": null,
-        "available_hours": "終日",
-        "has_roof": "あり",
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "飲料の自動販売機という想定の架空データです。",
-        "surveyed_date": "2026-10-18",
-        "updated_date": "2026-11-15"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6644,
-          36.563
-        ]
-      },
-      "properties": {
-        "id": "vm-02",
-        "name": "兼六園周辺の自動販売機（確認用）",
-        "category": 2,
-        "data_source": "現地調査",
-        "photo_url": null,
-        "available_hours": "6:00-23:00",
-        "has_roof": "なし",
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "屋根はないという想定の架空データです。",
-        "surveyed_date": "2026-09-28",
-        "updated_date": "2026-10-01"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6604,
-          36.5672
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6604, 36.5672] },
       "properties": {
         "id": "dv-01",
         "name": "金沢城公園 河北門付近の災害対応型自動販売機（確認用）",
@@ -128,13 +60,7 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6551,
-          36.5707
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6551, 36.5707] },
       "properties": {
         "id": "dv-02",
         "name": "近江町市場西の災害対応型自動販売機（確認用）",
@@ -153,13 +79,7 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6612,
-          36.5654
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6612, 36.5654] },
       "properties": {
         "id": "tc-01",
         "name": "金沢城公園内の公衆トイレ（確認用）",
@@ -178,13 +98,7 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6625,
-          36.5628
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6625, 36.5628] },
       "properties": {
         "id": "tc-02",
         "name": "兼六園下公衆トイレ（確認用）",
@@ -203,13 +117,7 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6578,
-          36.572
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6578, 36.572] },
       "properties": {
         "id": "tc-03",
         "name": "近江町市場の公衆トイレ（確認用）",
@@ -228,13 +136,7 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6544,
-          36.5694
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6544, 36.5694] },
       "properties": {
         "id": "ev-01",
         "name": "近江町市場周辺の指定避難場所（確認用）",
@@ -253,13 +155,7 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6656,
-          36.5604
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6656, 36.5604] },
       "properties": {
         "id": "ev-02",
         "name": "兼六園周辺の指定避難場所（確認用）",
@@ -278,13 +174,7 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6591,
-          36.5647
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6591, 36.5647] },
       "properties": {
         "id": "aed-01",
         "name": "金沢城公園 石川門案内所付近のAED（確認用）",
@@ -303,13 +193,7 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6628,
-          36.5619
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6628, 36.5619] },
       "properties": {
         "id": "aed-02",
         "name": "兼六園周辺のAED（確認用）",
@@ -328,13 +212,7 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6612,
-          36.5654
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6612, 36.5654] },
       "properties": {
         "id": "ph-01",
         "name": "金沢城公園周辺の公衆電話（確認用）",
@@ -353,13 +231,7 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6562,
-          36.5711
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.6562, 36.5711] },
       "properties": {
         "id": "ph-02",
         "name": "近江町市場周辺の公衆電話（確認用）",
@@ -378,1451 +250,1293 @@
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6567764,
-          36.5716292
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.656447, 36.569389] },
       "properties": {
-        "id": "vm-1-001-001",
-        "name": "一般自動販売機 001（自販機-1-001）",
+        "id": "vm-001",
+        "name": "一般自動販売機 001",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-001.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0574.HEIC。同一地点付近の写真枚数: 4。",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0607.HEIC（同一地点付近の写真 1 枚）",
         "surveyed_date": "2026-06-28",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6572917,
-          36.5710368
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.659157, 36.561483] },
       "properties": {
-        "id": "vm-1-001-002",
-        "name": "一般自動販売機 002（自販機-1-001）",
+        "id": "vm-002",
+        "name": "一般自動販売機 002",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-002.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0582.HEIC。同一地点付近の写真枚数: 4。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6585653,
-          36.5703056
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-003",
-        "name": "一般自動販売機 003（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0594.HEIC。同一地点付近の写真枚数: 4。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.659287,
-          36.5614231
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-004",
-        "name": "一般自動販売機 004（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0431.HEIC。同一地点付近の写真枚数: 3。",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0461.HEIC（同一地点付近の写真 2 枚）",
         "surveyed_date": "2026-06-14",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6584676,
-          36.5709176
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.657731, 36.571522] },
       "properties": {
-        "id": "vm-1-001-005",
-        "name": "一般自動販売機 005（自販機-1-001）",
+        "id": "vm-003",
+        "name": "一般自動販売機 003",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-003.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0577.HEIC。同一地点付近の写真枚数: 3。",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0575.HEIC（同一地点付近の写真 1 枚）",
         "surveyed_date": "2026-06-28",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6548713,
-          36.5676815
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.657211, 36.570569] },
       "properties": {
-        "id": "vm-1-001-006",
-        "name": "一般自動販売機 006（自販機-1-001）",
+        "id": "vm-004",
+        "name": "一般自動販売機 004",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-004.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0599.HEIC。同一地点付近の写真枚数: 3。",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0602.HEIC（同一地点付近の写真 1 枚）",
         "surveyed_date": "2026-06-28",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6510417,
-          36.57715
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.655931, 36.570719] },
       "properties": {
-        "id": "vm-1-001-007",
-        "name": "一般自動販売機 007（自販機-1-001）",
+        "id": "vm-005",
+        "name": "一般自動販売機 005",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-005.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0694.HEIC。同一地点付近の写真枚数: 3。",
-        "surveyed_date": "2026-07-19",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0604.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6502379,
-          36.5796945
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.662247, 36.570586] },
       "properties": {
-        "id": "vm-1-001-008",
-        "name": "一般自動販売機 008（自販機-1-001）",
+        "id": "vm-006",
+        "name": "一般自動販売機 006",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-006.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0705.HEIC。同一地点付近の写真枚数: 3。",
-        "surveyed_date": "2026-07-19",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0997.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-09-21",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6573791,
-          36.5617819
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.661575, 36.568461] },
       "properties": {
-        "id": "vm-1-001-009",
-        "name": "一般自動販売機 009（自販機-1-001）",
+        "id": "vm-007",
+        "name": "一般自動販売機 007",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-007.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0465.HEIC。同一地点付近の写真枚数: 2。",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0996.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-09-21",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.662872, 36.567494] },
+      "properties": {
+        "id": "vm-008",
+        "name": "一般自動販売機 008",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-008.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_1002.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-09-21",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.6606, 36.571456] },
+      "properties": {
+        "id": "vm-009",
+        "name": "一般自動販売機 009",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-009.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_1090.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-10-31",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.660994, 36.571414] },
+      "properties": {
+        "id": "vm-010",
+        "name": "一般自動販売機 010",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-010.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_1091.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-10-31",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.655456, 36.570811] },
+      "properties": {
+        "id": "vm-011",
+        "name": "一般自動販売機 011",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-011.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0606.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.657853, 36.570931] },
+      "properties": {
+        "id": "vm-012",
+        "name": "一般自動販売機 012",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-012.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0581.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.655228, 36.569381] },
+      "properties": {
+        "id": "vm-013",
+        "name": "一般自動販売機 013",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-013.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0608.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.664506, 36.567719] },
+      "properties": {
+        "id": "vm-014",
+        "name": "一般自動販売機 014",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-014.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_1001.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-09-21",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.660539, 36.569367] },
+      "properties": {
+        "id": "vm-015",
+        "name": "一般自動販売機 015",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-015.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0998.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-09-21",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.655092, 36.568972] },
+      "properties": {
+        "id": "vm-016",
+        "name": "一般自動販売機 016",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-016.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0609.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.657379, 36.561782] },
+      "properties": {
+        "id": "vm-017",
+        "name": "一般自動販売機 017",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-017.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0466.HEIC（同一地点付近の写真 2 枚）",
         "surveyed_date": "2026-06-14",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6575542,
-          36.5715041
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.655258, 36.573581] },
       "properties": {
-        "id": "vm-1-001-010",
-        "name": "一般自動販売機 010（自販機-1-001）",
+        "id": "vm-018",
+        "name": "一般自動販売機 018",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-018.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0575.HEIC。同一地点付近の写真枚数: 2。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6564709,
-          36.5706694
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-011",
-        "name": "一般自動販売機 011（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0603.HEIC。同一地点付近の写真枚数: 2。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6550764,
-          36.5688597
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-012",
-        "name": "一般自動販売機 012（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0609.HEIC。同一地点付近の写真枚数: 2。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6576236,
-          36.5752681
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-013",
-        "name": "一般自動販売機 013（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0680.HEIC。同一地点付近の写真枚数: 2。",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0687.HEIC（同一地点付近の写真 1 枚）",
         "surveyed_date": "2026-07-19",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6584778,
-          36.5747055
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.65625, 36.577392] },
       "properties": {
-        "id": "vm-1-001-014",
-        "name": "一般自動販売機 014（自販機-1-001）",
+        "id": "vm-019",
+        "name": "一般自動販売機 019",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-019.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0684.HEIC。同一地点付近の写真枚数: 2。",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0677.HEIC（同一地点付近の写真 1 枚）",
         "surveyed_date": "2026-07-19",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6569833,
-          36.5723805
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.659867, 36.569472] },
       "properties": {
-        "id": "vm-1-001-015",
-        "name": "一般自動販売機 015（自販機-1-001）",
+        "id": "vm-020",
+        "name": "一般自動販売機 020",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-020.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_1085.HEIC。同一地点付近の写真枚数: 2。",
-        "surveyed_date": "2026-10-31",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0999.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-09-21",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6607972,
-          36.5714348
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.653794, 36.575492] },
       "properties": {
-        "id": "vm-1-001-016",
-        "name": "一般自動販売機 016（自販機-1-001）",
+        "id": "vm-021",
+        "name": "一般自動販売機 021",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-021.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_1090.HEIC。同一地点付近の写真枚数: 2。",
-        "surveyed_date": "2026-10-31",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0689.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6573778,
-          36.5630139
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.655061, 36.568747] },
       "properties": {
-        "id": "vm-1-001-017",
-        "name": "一般自動販売機 017（自販機-1-001）",
+        "id": "vm-022",
+        "name": "一般自動販売機 022",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-022.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0411.HEIC。同一地点付近の写真枚数: 1。",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0610.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.65834, 36.570958] },
+      "properties": {
+        "id": "vm-023",
+        "name": "一般自動販売機 023",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-023.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0580.HEIC（同一地点付近の写真 2 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.653764, 36.575947] },
+      "properties": {
+        "id": "vm-024",
+        "name": "一般自動販売機 024",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-024.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0690.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.654892, 36.567444] },
+      "properties": {
+        "id": "vm-025",
+        "name": "一般自動販売機 025",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-025.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0601.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.656006, 36.567603] },
+      "properties": {
+        "id": "vm-026",
+        "name": "一般自動販売機 026",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-026.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0598.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.653825, 36.578425] },
+      "properties": {
+        "id": "vm-027",
+        "name": "一般自動販売機 027",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-027.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0696.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.657425, 36.575317] },
+      "properties": {
+        "id": "vm-028",
+        "name": "一般自動販売機 028",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-028.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0683.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.65731, 36.571483] },
+      "properties": {
+        "id": "vm-029",
+        "name": "一般自動販売機 029",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-029.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0591.HEIC（同一地点付近の写真 2 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.653594, 36.576503] },
+      "properties": {
+        "id": "vm-030",
+        "name": "一般自動販売機 030",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-030.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0693.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.655014, 36.567772] },
+      "properties": {
+        "id": "vm-031",
+        "name": "一般自動販売機 031",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-031.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0600.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.657378, 36.563014] },
+      "properties": {
+        "id": "vm-032",
+        "name": "一般自動販売機 032",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-032.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0411.HEIC（同一地点付近の写真 1 枚）",
         "surveyed_date": "2026-06-14",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6552111,
-          36.562
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.658997, 36.575825] },
       "properties": {
-        "id": "vm-1-001-018",
-        "name": "一般自動販売機 018（自販機-1-001）",
+        "id": "vm-033",
+        "name": "一般自動販売機 033",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-033.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0469.HEIC。同一地点付近の写真枚数: 1。",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0682.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.654708, 36.567828] },
+      "properties": {
+        "id": "vm-034",
+        "name": "一般自動販売機 034",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-034.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0599.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.651519, 36.577867] },
+      "properties": {
+        "id": "vm-035",
+        "name": "一般自動販売機 035",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-035.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0695.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.658699, 36.570269] },
+      "properties": {
+        "id": "vm-036",
+        "name": "一般自動販売機 036",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-036.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0597.HEIC（同一地点付近の写真 2 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.652922, 36.578625] },
+      "properties": {
+        "id": "vm-037",
+        "name": "一般自動販売機 037",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-037.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0697.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.657822, 36.575219] },
+      "properties": {
+        "id": "vm-038",
+        "name": "一般自動販売機 038",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-038.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0680.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.658403, 36.571433] },
+      "properties": {
+        "id": "vm-039",
+        "name": "一般自動販売機 039",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-039.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0576.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.651042, 36.57715] },
+      "properties": {
+        "id": "vm-040",
+        "name": "一般自動販売機 040",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-040.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0701.HEIC（同一地点付近の写真 3 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.658432, 36.570342] },
+      "properties": {
+        "id": "vm-041",
+        "name": "一般自動販売機 041",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-041.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0596.HEIC（同一地点付近の写真 2 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.653, 36.575733] },
+      "properties": {
+        "id": "vm-042",
+        "name": "一般自動販売機 042",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-042.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0691.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.656715, 36.571728] },
+      "properties": {
+        "id": "vm-043",
+        "name": "一般自動販売機 043",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-043.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0574.HEIC（同一地点付近の写真 2 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.658981, 36.575406] },
+      "properties": {
+        "id": "vm-044",
+        "name": "一般自動販売機 044",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-044.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0681.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.652969, 36.576469] },
+      "properties": {
+        "id": "vm-045",
+        "name": "一般自動販売機 045",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-045.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0692.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.651506, 36.577269] },
+      "properties": {
+        "id": "vm-046",
+        "name": "一般自動販売機 046",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-046.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0709.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.656097, 36.573383] },
+      "properties": {
+        "id": "vm-047",
+        "name": "一般自動販売機 047",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-047.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0673.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.658478, 36.574706] },
+      "properties": {
+        "id": "vm-048",
+        "name": "一般自動販売機 048",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-048.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0685.HEIC（同一地点付近の写真 2 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.658722, 36.570836] },
+      "properties": {
+        "id": "vm-049",
+        "name": "一般自動販売機 049",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-049.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0577.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.656983, 36.572381] },
+      "properties": {
+        "id": "vm-050",
+        "name": "一般自動販売機 050",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-050.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_1085.HEIC（同一地点付近の写真 2 枚）",
+        "surveyed_date": "2026-10-31",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.656661, 36.570606] },
+      "properties": {
+        "id": "vm-051",
+        "name": "一般自動販売機 051",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-051.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0603.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.6501, 36.578914] },
+      "properties": {
+        "id": "vm-052",
+        "name": "一般自動販売機 052",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-052.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0704.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.654389, 36.566264] },
+      "properties": {
+        "id": "vm-053",
+        "name": "一般自動販売機 053",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-053.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0568.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.654633, 36.569439] },
+      "properties": {
+        "id": "vm-054",
+        "name": "一般自動販売機 054",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-054.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0571.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.656838, 36.571531] },
+      "properties": {
+        "id": "vm-055",
+        "name": "一般自動販売機 055",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-055.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0587.HEIC（同一地点付近の写真 2 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.657292, 36.571037] },
+      "properties": {
+        "id": "vm-056",
+        "name": "一般自動販売機 056",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-056.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0585.HEIC（同一地点付近の写真 4 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.656281, 36.571408] },
+      "properties": {
+        "id": "vm-057",
+        "name": "一般自動販売機 057",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-057.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0586.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.657167, 36.571961] },
+      "properties": {
+        "id": "vm-058",
+        "name": "一般自動販売機 058",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-058.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_1087.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-10-31",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.652236, 36.578231] },
+      "properties": {
+        "id": "vm-059",
+        "name": "一般自動販売機 059",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-059.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0698.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.655594, 36.574711] },
+      "properties": {
+        "id": "vm-060",
+        "name": "一般自動販売機 060",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-060.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0688.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.659547, 36.561303] },
+      "properties": {
+        "id": "vm-061",
+        "name": "一般自動販売機 061",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-061.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0431.HEIC（同一地点付近の写真 1 枚）",
         "surveyed_date": "2026-06-14",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6543889,
-          36.5662639
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.650238, 36.579694] },
       "properties": {
-        "id": "vm-1-001-019",
-        "name": "一般自動販売機 019（自販機-1-001）",
+        "id": "vm-062",
+        "name": "一般自動販売機 062",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-062.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0568.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6546333,
-          36.5694389
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-020",
-        "name": "一般自動販売機 020（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0571.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6584028,
-          36.5714333
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-021",
-        "name": "一般自動販売機 021（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0576.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6578528,
-          36.5709306
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-022",
-        "name": "一般自動販売機 022（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0581.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6562806,
-          36.5714083
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-023",
-        "name": "一般自動販売機 023（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0586.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6572417,
-          36.5714806
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-024",
-        "name": "一般自動販売機 024（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0590.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6560056,
-          36.5676028
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-025",
-        "name": "一般自動販売機 025（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0598.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6572111,
-          36.5705694
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-026",
-        "name": "一般自動販売機 026（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0602.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6559306,
-          36.5707194
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-027",
-        "name": "一般自動販売機 027（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0604.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6554556,
-          36.5708111
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-028",
-        "name": "一般自動販売機 028（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0606.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6564472,
-          36.5693889
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-029",
-        "name": "一般自動販売機 029（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0607.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6552278,
-          36.5693806
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-030",
-        "name": "一般自動販売機 030（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0608.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-06-28",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6560972,
-          36.5733833
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-031",
-        "name": "一般自動販売機 031（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0673.HEIC。同一地点付近の写真枚数: 1。",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0705.HEIC（同一地点付近の写真 3 枚）",
         "surveyed_date": "2026-07-19",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6590889,
-          36.5776639
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.658142, 36.572297] },
       "properties": {
-        "id": "vm-1-001-032",
-        "name": "一般自動販売機 032（自販機-1-001）",
+        "id": "vm-063",
+        "name": "一般自動販売機 063",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-063.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0674.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6544333,
-          36.5763639
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-033",
-        "name": "一般自動販売機 033（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0676.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.65625,
-          36.5773917
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-034",
-        "name": "一般自動販売機 034（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0677.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6589806,
-          36.5754056
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-035",
-        "name": "一般自動販売機 035（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0681.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6589972,
-          36.575825
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-036",
-        "name": "一般自動販売機 036（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0682.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6552583,
-          36.5735806
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-037",
-        "name": "一般自動販売機 037（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0687.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6555944,
-          36.5747111
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-038",
-        "name": "一般自動販売機 038（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0688.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6537944,
-          36.5754917
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-039",
-        "name": "一般自動販売機 039（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0689.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6537639,
-          36.5759472
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-040",
-        "name": "一般自動販売機 040（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0690.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.653,
-          36.5757333
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-041",
-        "name": "一般自動販売機 041（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0691.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6529694,
-          36.5764694
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-042",
-        "name": "一般自動販売機 042（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0692.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6535944,
-          36.5765028
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-043",
-        "name": "一般自動販売機 043（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0693.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6515194,
-          36.5778667
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-044",
-        "name": "一般自動販売機 044（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0695.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.653825,
-          36.578425
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-045",
-        "name": "一般自動販売機 045（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0696.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6529222,
-          36.578625
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-046",
-        "name": "一般自動販売機 046（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0697.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6522361,
-          36.5782306
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-047",
-        "name": "一般自動販売機 047（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0698.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6501,
-          36.5789139
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-048",
-        "name": "一般自動販売機 048（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0704.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6515056,
-          36.5772694
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-049",
-        "name": "一般自動販売機 049（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0709.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-07-19",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.661575,
-          36.5684611
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-050",
-        "name": "一般自動販売機 050（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0996.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-09-21",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6622472,
-          36.5705861
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-051",
-        "name": "一般自動販売機 051（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0997.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-09-21",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6605389,
-          36.5693667
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-052",
-        "name": "一般自動販売機 052（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0998.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-09-21",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6598667,
-          36.5694722
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-053",
-        "name": "一般自動販売機 053（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_0999.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-09-21",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6645056,
-          36.5677194
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-054",
-        "name": "一般自動販売機 054（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_1001.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-09-21",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6628722,
-          36.5674944
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-055",
-        "name": "一般自動販売機 055（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_1002.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-09-21",
-        "updated_date": "2026-12-11"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6581417,
-          36.5722972
-        ]
-      },
-      "properties": {
-        "id": "vm-1-001-056",
-        "name": "一般自動販売機 056（自販機-1-001）",
-        "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "有料",
-        "evacuation_type": null,
-        "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_1084.HEIC。同一地点付近の写真枚数: 1。",
+        "notes": "自販機-1-001より追加。代表写真:IMG_1084.HEIC（同一地点付近の写真 1 枚）",
         "surveyed_date": "2026-10-31",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6571667,
-          36.5719611
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.659089, 36.577664] },
       "properties": {
-        "id": "vm-1-001-057",
-        "name": "一般自動販売機 057（自販機-1-001）",
+        "id": "vm-064",
+        "name": "一般自動販売機 064",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-064.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_1087.HEIC。同一地点付近の写真枚数: 1。",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0674.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.657653, 36.573247] },
+      "properties": {
+        "id": "vm-065",
+        "name": "一般自動販売機 065",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-065.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_1089.HEIC（同一地点付近の写真 1 枚）",
         "surveyed_date": "2026-10-31",
         "updated_date": "2026-12-11"
       }
     },
     {
       "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          136.6576528,
-          36.5732472
-        ]
-      },
+      "geometry": { "type": "Point", "coordinates": [136.654433, 36.576364] },
       "properties": {
-        "id": "vm-1-001-058",
-        "name": "一般自動販売機 058（自販機-1-001）",
+        "id": "vm-066",
+        "name": "一般自動販売機 066",
         "category": 2,
-        "data_source": "現地写真EXIF（自販機-1-001）",
-        "photo_url": null,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-066.jpg",
         "available_hours": null,
         "has_roof": null,
         "fee_type": "有料",
         "evacuation_type": null,
         "disaster_status": "停電時は利用不可",
-        "notes": "自販機-1-001の写真群からGPSを抽出して登録。代表写真ファイル: IMG_1089.HEIC。同一地点付近の写真枚数: 1。",
-        "surveyed_date": "2026-10-31",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0676.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.655211, 36.562] },
+      "properties": {
+        "id": "vm-067",
+        "name": "一般自動販売機 067",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-067.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0469.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-14",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.656281, 36.570733] },
+      "properties": {
+        "id": "vm-068",
+        "name": "一般自動販売機 068",
+        "category": 2,
+        "data_source": "現地調査（自販機-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/vending/vm-068.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "有料",
+        "evacuation_type": null,
+        "disaster_status": "停電時は利用不可",
+        "notes": "自販機-1-001より追加。代表写真:IMG_0605.HEIC（同一地点付近の写真 1 枚）",
+        "surveyed_date": "2026-06-28",
         "updated_date": "2026-12-11"
       }
     }

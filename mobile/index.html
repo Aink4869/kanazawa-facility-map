@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="./css/style.css">
 </head>
-<body class="lite-mode">
+<body>
   <h1 class="visually-hidden">金沢城周辺 災害時の熱中症対策施設マップ（スマホ版）</h1>
   <noscript>
     <p class="noscript">JavaScriptが無効です。地図を表示するには有効にしてください。災害時は金沢市の公式情報を優先してください。</p>
@@ -170,7 +170,7 @@
         <h2 id="settings-title">表示設定</h2>
         <p class="hint">見やすさと、通信・電池への配慮です。</p>
         <div class="setting-row"><span>文字サイズ</span><button type="button" id="text-size" aria-pressed="false">標準</button></div>
-        <div class="setting-row"><span>軽量表示（写真を省く）</span><button type="button" id="lite-mode" aria-pressed="true">オン</button></div>
+        <div class="setting-row"><span>軽量表示（写真を省く）</span><button type="button" id="lite-mode" aria-pressed="false">オフ</button></div>
         <div class="setting-row"><span>省電力（位置取得を控えめに）</span><button type="button" id="power-mode" aria-pressed="false">オフ</button></div>
         <div class="setting-row"><span>災害時モード</span><button type="button" id="disaster-mode" aria-pressed="false">オフ</button></div>
         <p class="hint">災害時モードでも、施設の稼働や道路の安全は保証しません。</p>

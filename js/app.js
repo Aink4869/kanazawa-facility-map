@@ -789,8 +789,11 @@ function syncMarkers() {
 
 function photoSource(url) {
   if (isBlank(url)) return PLACEHOLDER;
-  if (/^https?:\/\//i.test(String(url))) return String(url);
-  return new URL(String(url), window.location.href).href;
+  const value = String(url).trim();
+  if (/^https?:\/\//i.test(value)) return value;
+  // ルート相対（/assets/...）は PC版・スマホ版のどちらからでも同じ場所を指す
+  if (value.startsWith("/")) return new URL(value, window.location.origin).href;
+  return new URL(value, window.location.href).href;
 }
 
 function updateDetailDistance(feature) {

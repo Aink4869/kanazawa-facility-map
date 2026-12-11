@@ -9,3 +9,9 @@ __pycache__/
 公衆トイレ-1-001/
 水飲み場-1-001/
 assets/yobo_image1.jpeg
+
+# EXIF extract temp files
+data/_vending_*.json
+data/_vending_*.csv
+tools/
+docs/~$*
