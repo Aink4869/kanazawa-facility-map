@@ -3,7 +3,7 @@ const NEAR_METERS = 3000;
 const WALK_METERS_PER_MINUTE = 80;
 const STORAGE_KEY = "kanazawa-webgis-mobile-prefs-v1";
 const PLACEHOLDER = new URL("../assets/placeholder.svg", document.baseURI).href;
-const DATA_URL = new URL("../data/facilities.geojson", document.baseURI);
+const DATA_URL = new URL("../data/facilities.geojson?v=20251211b", document.baseURI);
 const OSRM_URL = "https://router.project-osrm.org/route/v1/foot";
 
 const CATEGORIES = [
@@ -978,7 +978,7 @@ function validFeature(feature) {
 
 async function loadFacilities() {
   if (location.protocol === "file:") throw new Error("file");
-  const response = await fetch(DATA_URL);
+  const response = await fetch(DATA_URL, { cache: "no-cache" });
   if (!response.ok) throw new Error("http");
   const data = await response.json();
   if (!data || data.type !== "FeatureCollection" || !Array.isArray(data.features)) {
