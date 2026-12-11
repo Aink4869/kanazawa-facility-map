@@ -5,3 +5,10 @@ services:
     branch: main
     buildCommand: echo static
     staticPublishPath: .
+
+  - type: web
+    name: kanazawa-facility-map-verify-vending
+    runtime: static
+    branch: verify-vending-1-001
+    buildCommand: echo static
+    staticPublishPath: .
