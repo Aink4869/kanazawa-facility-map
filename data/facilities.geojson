@@ -3,101 +3,6 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [136.6588, 36.5649] },
-      "properties": {
-        "id": "wf-01",
-        "name": "金沢城公園 石川門前の水飲み場（確認用）",
-        "category": 1,
-        "data_source": "現地調査",
-        "photo_url": null,
-        "available_hours": "終日",
-        "has_roof": "あり",
-        "fee_type": "無料",
-        "evacuation_type": null,
-        "disaster_status": "断水時は利用不可の可能性",
-        "notes": "動作確認用の架空データです。屋根下にあり、日差しを避けやすい想定です。",
-        "surveyed_date": "2026-10-12",
-        "updated_date": "2026-11-15"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [136.6631, 36.5617] },
-      "properties": {
-        "id": "wf-02",
-        "name": "兼六園 桂坂近くの水飲み場（確認用）",
-        "category": 1,
-        "data_source": "自治体公開資料",
-        "photo_url": null,
-        "available_hours": null,
-        "has_roof": null,
-        "fee_type": "無料",
-        "evacuation_type": null,
-        "disaster_status": "断水時は利用不可の可能性",
-        "notes": null,
-        "surveyed_date": null,
-        "updated_date": "2026-09-01"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [136.6612, 36.5654] },
-      "properties": {
-        "id": "tc-01",
-        "name": "金沢城公園内の公衆トイレ（確認用）",
-        "category": 4,
-        "data_source": "現地調査",
-        "photo_url": null,
-        "available_hours": "終日",
-        "has_roof": "あり",
-        "fee_type": "無料",
-        "evacuation_type": null,
-        "disaster_status": "断水時は衛生面に注意",
-        "notes": "誰でも使えるトイレがある、という想定の架空データです。",
-        "surveyed_date": "2026-10-12",
-        "updated_date": "2026-11-15"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [136.6625, 36.5628] },
-      "properties": {
-        "id": "tc-02",
-        "name": "兼六園下公衆トイレ（確認用）",
-        "category": 4,
-        "data_source": "現地調査",
-        "photo_url": null,
-        "available_hours": "終日",
-        "has_roof": "あり",
-        "fee_type": "無料",
-        "evacuation_type": null,
-        "disaster_status": "利用可（想定）",
-        "notes": "完成イメージ確認用の架空データです。",
-        "surveyed_date": "2026-10-20",
-        "updated_date": "2026-11-15"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [136.6578, 36.572] },
-      "properties": {
-        "id": "tc-03",
-        "name": "近江町市場の公衆トイレ（確認用）",
-        "category": 4,
-        "data_source": "自治体公開資料",
-        "photo_url": null,
-        "available_hours": "8:00-18:00",
-        "has_roof": "あり",
-        "fee_type": "無料",
-        "evacuation_type": null,
-        "disaster_status": "営業時間外は利用不可の可能性",
-        "notes": "市場の営業時間外は使えない可能性がある、という想定の架空データです。",
-        "surveyed_date": null,
-        "updated_date": "2026-07-15"
-      }
-    },
-    {
-      "type": "Feature",
       "geometry": { "type": "Point", "coordinates": [136.6544, 36.5694] },
       "properties": {
         "id": "ev-01",
@@ -1827,6 +1732,82 @@
     },
     {
       "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.661378, 36.568275] },
+      "properties": {
+        "id": "wf-001",
+        "name": "水飲み場 001",
+        "category": 1,
+        "data_source": "現地調査（水飲み場-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/water/wf-001.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "disaster_status": "断水時は利用不可の可能性",
+        "notes": "水飲み場-1-001より追加。写真:IMG_0444.HEIC",
+        "surveyed_date": "2026-06-14",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.65915, 36.568839] },
+      "properties": {
+        "id": "wf-002",
+        "name": "水飲み場 002",
+        "category": 1,
+        "data_source": "現地調査（水飲み場-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/water/wf-002.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "disaster_status": "断水時は利用不可の可能性",
+        "notes": "水飲み場-1-001より追加。写真:IMG_0447.HEIC",
+        "surveyed_date": "2026-06-14",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.655075, 36.561122] },
+      "properties": {
+        "id": "wf-003",
+        "name": "水飲み場 003",
+        "category": 1,
+        "data_source": "現地調査（水飲み場-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/water/wf-003.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "disaster_status": "断水時は利用不可の可能性",
+        "notes": "水飲み場-1-001より追加。写真:IMG_0474.HEIC",
+        "surveyed_date": "2026-06-14",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.652467, 36.577164] },
+      "properties": {
+        "id": "wf-004",
+        "name": "水飲み場 004",
+        "category": 1,
+        "data_source": "現地調査（水飲み場-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/water/wf-004.jpg",
+        "available_hours": null,
+        "has_roof": null,
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "disaster_status": "断水時は利用不可の可能性",
+        "notes": "水飲み場-1-001より追加。写真:IMG_0700.HEIC",
+        "surveyed_date": "2026-07-19",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
       "geometry": { "type": "Point", "coordinates": [136.654847, 36.562869] },
       "properties": {
         "id": "dv-001",
@@ -1859,6 +1840,63 @@
         "evacuation_type": null,
         "disaster_status": "災害時無料提供の可能性（保証なし）",
         "notes": "災害用自販機-1-001より追加。写真:IMG_0423.HEIC。災害時の稼働は保証しません。",
+        "surveyed_date": "2026-06-14",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.657408, 36.563003] },
+      "properties": {
+        "id": "tc-001",
+        "name": "公衆トイレ 001",
+        "category": 4,
+        "data_source": "現地調査（公衆トイレ-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/toilet/tc-001.jpg",
+        "available_hours": null,
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "disaster_status": "断水時は衛生面に注意",
+        "notes": "公衆トイレ-1-001より追加。写真:IMG_0412.HEIC",
+        "surveyed_date": "2026-06-14",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.654969, 36.562861] },
+      "properties": {
+        "id": "tc-002",
+        "name": "公衆トイレ 002",
+        "category": 4,
+        "data_source": "現地調査（公衆トイレ-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/toilet/tc-002.jpg",
+        "available_hours": null,
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "disaster_status": "断水時は衛生面に注意",
+        "notes": "公衆トイレ-1-001より追加。写真:IMG_0417.HEIC",
+        "surveyed_date": "2026-06-14",
+        "updated_date": "2026-12-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [136.662431, 36.565678] },
+      "properties": {
+        "id": "tc-003",
+        "name": "公衆トイレ 003",
+        "category": 4,
+        "data_source": "現地調査（公衆トイレ-1-001 写真EXIF）",
+        "photo_url": "/assets/photos/toilet/tc-003.jpg",
+        "available_hours": null,
+        "has_roof": "あり",
+        "fee_type": "無料",
+        "evacuation_type": null,
+        "disaster_status": "断水時は衛生面に注意",
+        "notes": "公衆トイレ-1-001より追加。写真:IMG_0435.HEIC",
         "surveyed_date": "2026-06-14",
         "updated_date": "2026-12-11"
       }
