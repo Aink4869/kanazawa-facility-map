@@ -1,0 +1,25 @@
+確認用Render URLの作成手順（自販機-1-001）
+
+1. すでに GitHub へ確認用ブランチを push 済み
+   - ブランチ名: verify-vending-1-001
+   - https://github.com/Aink4869/kanazawa-facility-map/tree/verify-vending-1-001
+
+2. Render Dashboard で新規 Static Site を作成
+   - https://dashboard.render.com/select-repo?type=static
+   - Repository: Aink4869/kanazawa-facility-map
+   - Name: kanazawa-facility-map-verify-vending
+   - Branch: verify-vending-1-001
+   - Build Command: echo static
+   - Publish Directory: .
+
+3. 想定URL
+   - https://kanazawa-facility-map-verify-vending.onrender.com/
+   - スマホ版: https://kanazawa-facility-map-verify-vending.onrender.com/mobile/
+
+4. 本番URL（変更していない）
+   - https://kanazawa-facility-map.onrender.com/
+
+内容
+- 自販機-1-001 の HEIC 85枚から EXIF GPS を抽出
+- 約40mで集約し一般自動販売機として 58件を追加（id: vm-1-001-001 〜 058）
+- 写真JPEG化はこの環境ではHEIC変換不可のため photo_url は未設定
